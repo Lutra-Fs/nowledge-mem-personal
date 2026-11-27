@@ -99,6 +99,26 @@ def patch_text(path: Path, old: str, new: str, *, required: bool = True) -> None
     path.write_text(text.replace(old, new), encoding="utf-8")
 
 
+def replace_section(path: Path, heading: str, replacement: str) -> None:
+    # Replace one "## " section through the next heading or the end of the file;
+    # append it when the upstream skill does not have that section yet.
+    text = path.read_text(encoding="utf-8")
+    start = text.find("\n" + heading + "\n")
+    if start < 0:
+        text = text.rstrip("\n") + "\n\n" + replacement.rstrip("\n") + "\n"
+    else:
+        start += 1
+        following = re.search(r"^## ", text[start + len(heading):], flags=re.MULTILINE)
+        end = start + len(heading) + following.start() if following else len(text)
+        text = text[:start] + replacement.rstrip("\n") + "\n\n" + text[end:]
+    path.write_text(text, encoding="utf-8")
+
+
+EXPLICIT_SYNC_SECTION = """## Per-reply conversation synchronization
+
+This package does not capture transcripts. Do not synchronize the conversation automatically or after each reply. Only when the user explicitly asks to save or synchronize this conversation, read https://mem.nowledge.co/SKILL.md and perform that one sync, including the reply's original content in the same Thread. Follow the shared full-snapshot, identity, Space and receipt rules. Sync-only status does not trigger another sync. Do not create or change schedules."""
+
+
 def package_manifest(package: Path, kind: str, personal: dict) -> dict:
     path = package / ".codex-plugin" / "plugin.json"
     original = json_read(path)
@@ -153,6 +173,7 @@ def adapt_cloud(package: Path, app_id: str) -> None:
         "This personal package uses the App reference supplied at build time. The public template has no active binding. The skill alone does not authorize or expose a workspace. Do not create another App when an existing registered connection is available.")
     patch_text(skill, "A write may require separately approved `mem:write` scope.",
         "Use the permissions and scopes of the actual connection. Request any required write permission through the host.")
+    replace_section(skill, "## Per-reply conversation synchronization", EXPLICIT_SYNC_SECTION)
     # These files provision and test the publisher's official Cloud App. They are not personal runtime files.
     for relative in ["SUBMISSION.md", "scripts", "tests"]:
         target = package / relative

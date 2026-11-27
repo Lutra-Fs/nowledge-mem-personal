@@ -70,6 +70,11 @@ class BuildTests(unittest.TestCase):
         finally:
             skill.write_bytes(before)
 
+    def test_cloud_skill_keeps_thread_sync_explicit(self):
+        skill = (self.output / "cloud" / "skills" / "nowledge-mem" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("automatic sync after each", skill)
+        self.assertIn("does not capture transcripts", skill)
+
 
 if __name__ == "__main__":
     unittest.main()
