@@ -151,6 +151,9 @@ def adapt_local(package: Path, personal: dict) -> None:
     target = personal["local_name"] + "@" + personal["marketplace"]
     patch_text(installer, "nowledge-mem@nowledge-community", target)
     patch_text(installer, "nowledge-mem@local", target, required=False)
+    patch_text(installer, 'name.startswith("nowledge-mem@")',
+               "name.startswith(" + json.dumps(personal["local_name"] + "@") + ")", required=False)
+    patch_text(package / "codex.config.example.toml", "nowledge-mem@nowledge-community", target, required=False)
     validator = package / "scripts" / "validate-plugin.mjs"
     patch_text(validator, 'manifest.name !== "nowledge-mem"', 'manifest.name !== ' + json.dumps(personal["local_name"]))
     changelog = package / "CHANGELOG.md"
