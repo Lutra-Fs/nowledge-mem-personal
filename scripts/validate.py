@@ -99,7 +99,9 @@ def validate(output: Path, *, allow_template: bool = False) -> dict:
     if server.get("url") != "http://127.0.0.1:14242/mcp" or server.get("http_headers") != {"APP": "Codex"}:
         raise ValueError("The public local MCP fallback contains private or unexpected settings.")
     hook_doc = read_json(contained(local, local_manifest["hooks"], file=True))
-    if set(hook_doc.get("hooks", {})) != {"SessionStart", "SubagentStart", "UserPromptSubmit", "Stop"}:
+    required_events = {"SessionStart", "SubagentStart", "UserPromptSubmit", "Stop"}
+    allowed_events = required_events | {"PostToolUse", "SessionEnd"}
+    if not required_events <= set(hook_doc.get("hooks", {})) <= allowed_events:
         raise ValueError("The local lifecycle hook contract changed.")
     for groups in hook_doc["hooks"].values():
         for group in groups:
