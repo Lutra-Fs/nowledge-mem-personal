@@ -25,7 +25,7 @@ from nmem_runtime import windows_no_window_kwargs as _windows_no_window_kwargs
 from nmem_pending import pending_startup as _pending_startup
 from nmem_stop_maintenance import _typed_selection
 from nmem_pending import read_pending as _read_pending
-from nmem_startup import memory_scope, session_observation, render_session_context, render_host_session_context
+from nmem_startup import automatic_bridge_enabled, automatic_session_observation, render_automatic_session_context, memory_scope, session_observation, render_session_context, valid_context_bundle, render_host_session_context
 
 
 CONTEXT_TOTAL_TIMEOUT_SECONDS = 10.0
@@ -105,6 +105,7 @@ def _run_nmem_result(
     args: list[str],
     *,
     timeout_seconds: float,
+    env: dict[str, str] | None = None,
 ) -> tuple[int, dict[str, Any]] | None:
     try:
         proc = subprocess.run(
@@ -115,6 +116,7 @@ def _run_nmem_result(
             errors="replace",
             timeout=max(0.1, timeout_seconds),
             check=False,
+            env=env,
             **_windows_no_window_kwargs(),
         )
     except (OSError, subprocess.TimeoutExpired):
@@ -133,7 +135,7 @@ def _run_nmem_json(nmem: str, args: list[str], *, timeout_seconds: float) -> dic
     return result[1] if result is not None and result[0] == 0 else None
 
 
-def _mailbox_observation() -> dict[str, Any] | None:
+def _mailbox_observation(*, timeout_seconds=MAILBOX_TIMEOUT_SECONDS) -> dict[str, Any] | None:
     name = os.environ.get("NMEM_AGENT_CONTEXT", "").strip()
     if not name:
         return None
@@ -147,8 +149,8 @@ def _mailbox_observation() -> dict[str, Any] | None:
         nmem = _nmem_command()
         result = _run_nmem_result(
             nmem, ["--agent-context", name, "mailbox", "status"],
-            timeout_seconds=MAILBOX_TIMEOUT_SECONDS,
-        ) if nmem else None
+            timeout_seconds=timeout_seconds,
+        ) if nmem and timeout_seconds > 0 else None
         if result is None:
             observation["state"] = "unverified"
         else:
@@ -250,33 +252,38 @@ def _load_startup_context(
     allow_file_fallback: bool = True,
 ) -> str:
     deadline = time.monotonic() + total_timeout_seconds
+    scope = None
     if context_args is None and any(
         os.environ.get(key)
         for key in ("NMEM_AGENT_CONTEXT", "NMEM_AGENT_ID", "NMEM_HOST_AGENT_ID")
     ):
         scope = memory_scope(find_nmem=_nmem_command, read_json=_run_nmem_json,
                              validate_selection=_typed_selection,
+                             source_app="codex",
                              timeout_seconds=max(0.001, min(MAILBOX_TIMEOUT_SECONDS, deadline - time.monotonic())))
         if scope is None:
             return ""
-        context_args = []
+        context_args = scope.get("bundle_args", [])
         working_memory_args = scope["args"]
         allow_file_fallback = False
     nmem = _nmem_command()
     if nmem:
-        for args in (context_args if context_args is not None else _context_args(), working_memory_args if working_memory_args is not None else _working_memory_args()):
+        attempts = [context_args if context_args is not None else _context_args(), working_memory_args if working_memory_args is not None else _working_memory_args()]
+        for index, args in enumerate(attempts):
             if not args:
                 continue
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
-            rendered = _rendered_context(
-                _run_nmem_json(
+            payload = _run_nmem_json(
                     nmem,
                     args,
                     timeout_seconds=min(attempt_timeout_seconds, remaining),
                 )
-            )
+            if scope and "bundle_args" in scope and index == 0 and payload is not None:
+                if not valid_context_bundle(payload, agent_id=scope["agent_id"], space_id=scope["space_id"]):
+                    return ""
+            rendered = _rendered_context(payload)
             if rendered:
                 return rendered
 
@@ -444,8 +451,7 @@ def main(payload: dict[str, Any] | None = None) -> int:
         session_mode = os.environ.get("NMEM_BRIDGE_SESSION_MAILBOX") == "1"
         named_context = bool(os.environ.get("NMEM_AGENT_CONTEXT", "").strip())
         scope = None
-        explicit_identity = any(os.environ.get(key) for key in ("NMEM_AGENT_ID", "NMEM_HOST_AGENT_ID"))
-        if not session_mode and not named_context and not pending_gate and not explicit_identity:
+        if not session_mode and not named_context and not pending_gate:
             startup_context = _load_startup_context()
         else:
             scope = memory_scope(find_nmem=_nmem_command, read_json=_run_nmem_json,
@@ -458,13 +464,24 @@ def main(payload: dict[str, Any] | None = None) -> int:
             startup_context = _load_startup_context(
                 context_args=[], working_memory_args=scope["args"], allow_file_fallback=False,
             ) if permitted else ""
-        # Optional mailbox startup never gates an independent memory read.
-        observation = _session_mailbox_observation(payload, expected_context=scope.get("context") if scope else None) if session_mode else _mailbox_observation()
+        # Both optional paths follow memory. Only a verified Cloud backend can
+        # replace the existing read-only Local observation with preparation.
+        mailbox_deadline = time.monotonic() + MAILBOX_TIMEOUT_SECONDS
+        automatic = None
+        if automatic_bridge_enabled():
+            automatic = automatic_session_observation(payload, host="codex", find_nmem=_nmem_command,
+                run_result=_run_nmem_result, validate_selection=_typed_selection, read_json=_run_nmem_json,
+                expected_context=scope.get("context") if scope else None)
+        observation = (_session_mailbox_observation(payload, expected_context=scope.get("context") if scope else None)
+                       if session_mode else (None if automatic and automatic.get("backend") == "cloud"
+                           else _mailbox_observation(timeout_seconds=max(0, mailbox_deadline - time.monotonic()))))
         if startup_context:
             context_parts.extend(["## Current Nowledge context", startup_context])
         if observation is not None:
             context_parts.append(_render_session_mailbox_context(observation) if session_mode
                                  else _render_mailbox_context(observation))
+        if automatic is not None:
+            context_parts.append(render_automatic_session_context(automatic))
     elif event_name == "SubagentStart":
         if pending_gate:
             started = time.monotonic()

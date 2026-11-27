@@ -6,6 +6,59 @@ Add the portable maintenance skill and personal package metadata. Keep the upstr
 
 # Changelog
 
+## [0.1.58] - Unreleased
+
+- Ask a running window to receive reviews under a name. On a connection that supports named sessions, another window can find it in the same Space and reply without exchanging addresses.
+
+## [0.1.57] - Unreleased
+
+- Guide bounded original-operation follow-up and local reply-route recovery when supported by the installed CLI. Preserve exact scope and distinguish replies from work acceptance.
+
+## [0.1.55] - Unreleased
+
+- With a compatible Bridge CLI, your session can open the reply to its own handoff on the next supported turn. Other sessions sharing the same role keep their own conversations.
+
+## [0.1.54] - Unreleased
+
+- Explain how to follow a Memory result to its source messages and refine keyword searches.
+
+## [0.1.53] - Unreleased
+
+- Read Bridge arrival hints from protected local caches at UserPromptSubmit, PostToolUse and Stop; no mailbox network call runs inside these hooks.
+- Skip the interpreter before launch when Bridge is unconfigured. Close local subscriptions at SessionEnd.
+- Keep actual-session routing and independent per-token notification ledgers.
+
+## [0.1.52] - Unreleased
+
+- Name saved documents Artifacts and the canonical artifact tools (`artifact_search`, `artifact_read`, `artifact_add`, `nmem artifacts`), each with the name older Mem servers and CLIs expose (`query_sources`, `read_source_content`, `library_add`, `nmem library`).
+
+## [0.1.51] - Unreleased
+
+- Pass the checked optional Space selector to automatic named-Context preparation without changing the host environment or the legacy exact Space ID. Preserve matching literal IDs and use the same named Agent/Space matching for independent Working Memory and session inspection.
+
+## [0.1.50] - Unreleased
+
+- Treat an empty or whitespace-only `NMEM_SPACE` as unset during automatic preparation, and trim non-empty selectors while preserving exact named-Context and legacy Space constraints.
+- Confirm the actual Cloud backend before automatic native preparation; preserve existing Local mailbox observations and independent Working Memory without new user configuration.
+- Prepare the actual native Bridge session automatically when the backend admits the existing connection; preserve explicit opt-out and independent Working Memory loading.
+- Keep identity selection, private session proof and receiving readiness separate, and redact failed preparation output.
+
+## [0.1.49] - Unreleased
+
+- For ordinary portable IDs without explicit Space or mailbox selectors,
+  validate startup Context Bundles against the stored profile and its pinned
+  default Space. On unavailable or older CLIs, fall back only to that Space's
+  Working Memory.
+- Full bundles require a CLI build supporting `context --no-ensure`; published
+  CLI 0.10.113 does not support this option. Explicit Space, host-alias, named
+  context and mailbox paths retain their existing Working Memory behavior.
+## [0.1.48] - Unreleased
+
+- Use plugin-bundled hooks on modern Codex and remove our previous host-level Stop registrations during setup, preserving unrelated hooks and the fallback runtime files.
+- Require exactly one explicitly configured, enabled Nowledge plugin source before changing hook state or retiring a working fallback; name conflicting sources without inventing a local installation or overwriting hook trust.
+- Explain that changed plugin contents can pause capture until the user reviews the installed plugin source in `/hooks`.
+- Require a version increase in CI for every change inside the installed Codex plugin directory, including skills, documentation and tests.
+
 ## [0.1.47] - Unreleased
 
 - Continue bounded contact searches across contact pages and Space batches; report unfinished or unavailable coverage instead of a false no-match.

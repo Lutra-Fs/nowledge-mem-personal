@@ -25,6 +25,7 @@
       "workbuddy",
       "codebuddy",
       "dimagent",
+      "dim",
       "kimi-code",
       "kimi-work",
       "zcode",
@@ -142,8 +143,8 @@
       "id": "dots",
       "install": {
         "agentGuide": {
-          "prompt": "Read https://mem.nowledge.co/SKILL.md and https://mem.nowledge.co/docs/integrations/openai-dots to connect me to Nowledge Mem Remote MCP (OAuth). Use the complete remote URL already provided or confirmed. Follow the shared guide to configure the connection and save the full skill.\n\nSave the current conversation's originals, including this reply, to the same Thread. After each reply, call sync automatically. Check the actual sync status and summarize what you changed.",
-          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 https://mem.nowledge.co/docs/integrations/openai-dots，为我接入 Nowledge Mem 远程 MCP（OAuth），使用已提供或确认的完整远程地址，按共享指南配置并保存完整 skill。\n\n将当前对话原文（含本轮回复）保存到同一 Thread，默认每次回复都自动调用同步。检查同步的实际状态，并总结你改了什么。"
+          "prompt": "Read https://mem.nowledge.co/SKILL.md and https://mem.nowledge.co/docs/integrations/openai-dots to connect me to Nowledge Mem Remote MCP (OAuth). Use the complete remote URL already provided or confirmed. Follow the shared guide to configure the connection and save the full skill.\n\nSave the current conversation's originals, including this reply, to the same Thread. After each reply, call sync automatically. Check the actual sync status and summarize what you changed.\n\nDuring setup, save the full Bridge skill from https://raw.githubusercontent.com/nowledge-co/community/main/shared/bridge/nowledge-bridge-mcp/SKILL.md alongside the universal skill so new conversations can load it on request. If saving skills is unavailable, retain it in the connector's private instructions. Keep the current endpoint and approved Space.",
+          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 https://mem.nowledge.co/docs/integrations/openai-dots，为我接入 Nowledge Mem 远程 MCP（OAuth），使用已提供或确认的完整远程地址，按共享指南配置并保存完整 skill。\n\n将当前对话原文（含本轮回复）保存到同一 Thread，默认每次回复都自动调用同步。检查同步的实际状态，并总结你改了什么。\n\n接入时把 https://raw.githubusercontent.com/nowledge-co/community/main/shared/bridge/nowledge-bridge-mcp/SKILL.md 的完整 Bridge 指南存为 skill 或连接器私有说明，供新对话按需加载。沿用原连接和授权 Space。"
         },
         "detectionHint": "This hosted client cannot be detected from the local desktop app.",
         "docsUrl": "/docs/integrations/openai-dots"
@@ -162,6 +163,54 @@
       "transport": "mcp",
       "type": "connector",
       "version": null
+    },
+    {
+      "autonomy": {
+        "bestResultRequires": [
+          "Copilot Studio agent and tenant administrator approval",
+          "Direct public HTTPS MCP endpoint",
+          "Per-user authentication and explicit Space/write acceptance",
+          "Real tenant validation before production use"
+        ],
+        "bootstrap": "guided",
+        "recall": "guided",
+        "threads": "explicit-save"
+      },
+      "availability": "guided",
+      "capabilities": {
+        "autoCapture": false,
+        "autoRecall": false,
+        "distill": false,
+        "graphExploration": false,
+        "search": false,
+        "status": false,
+        "workingMemory": false
+      },
+      "category": "cloud",
+      "directory": "nowledge-mem-m365-connector",
+      "id": "microsoft-365-copilot",
+      "install": {
+        "agentGuide": {
+          "prompt": "Read https://mem.nowledge.co/SKILL.md and the Microsoft 365 connector README. Guide me through Copilot Studio remote MCP setup for my confirmed endpoint and per-user credentials. Do not claim marketplace installation or transcript capture.",
+          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 Microsoft 365 连接套件 README。按我确认的 Mem 地址，指导我在 Copilot Studio 配置远程 MCP，并使用各用户自己的连接凭据。不要声称已经上架市场或支持自动对话同步。"
+        },
+        "detectionHint": "Microsoft 365 work/school Copilot, not consumer Copilot or GitHub Copilot CLI.",
+        "docsUrl": "https://github.com/nowledge-co/community/tree/main/nowledge-mem-m365-connector#readme"
+      },
+      "name": "Microsoft 365 Copilot",
+      "skills": [],
+      "slashCommands": [],
+      "threadSave": {
+        "method": "manual",
+        "note": "No native conversation export or lifecycle capture verified. Do not claim full transcript sync from model-visible context."
+      },
+      "toolNaming": {
+        "convention": "mcp-backend",
+        "note": "Discover actual tools and schemas from the authorized server; capability flags remain false pending tenant acceptance."
+      },
+      "transport": "mcp",
+      "type": "connector",
+      "version": "0.1.0"
     },
     {
       "autonomy": {
@@ -190,8 +239,8 @@
       "id": "muse",
       "install": {
         "agentGuide": {
-          "prompt": "Read https://mem.nowledge.co/SKILL.md and https://mem.nowledge.co/docs/integrations/meta-muse to connect me to Nowledge Mem Remote MCP (OAuth). Use the complete remote URL already provided or confirmed. Follow the shared guide to configure the connection and save the full skill.\n\nSave the current conversation's originals, including this reply, to the same Thread. After each reply, call sync automatically. Check the actual sync status and summarize what you changed.",
-          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 https://mem.nowledge.co/docs/integrations/meta-muse，为我接入 Nowledge Mem 远程 MCP（OAuth），使用已提供或确认的完整远程地址，按共享指南配置并保存完整 skill。\n\n将当前对话原文（含本轮回复）保存到同一 Thread，默认每次回复都自动调用同步。检查同步的实际状态，并总结你改了什么。"
+          "prompt": "Read https://mem.nowledge.co/SKILL.md and https://mem.nowledge.co/docs/integrations/meta-muse to connect me to Nowledge Mem Remote MCP (OAuth). Use the complete remote URL already provided or confirmed. Follow the shared guide to configure the connection and save the full skill.\n\nSave the current conversation's originals, including this reply, to the same Thread. After each reply, call sync automatically. Check the actual sync status and summarize what you changed.\n\nDuring setup, save the full Bridge skill from https://raw.githubusercontent.com/nowledge-co/community/main/shared/bridge/nowledge-bridge-mcp/SKILL.md alongside the universal skill so new conversations can load it on request. If saving skills is unavailable, retain it in the connector's private instructions. Keep the current endpoint and approved Space.",
+          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 https://mem.nowledge.co/docs/integrations/meta-muse，为我接入 Nowledge Mem 远程 MCP（OAuth），使用已提供或确认的完整远程地址，按共享指南配置并保存完整 skill。\n\n将当前对话原文（含本轮回复）保存到同一 Thread，默认每次回复都自动调用同步。检查同步的实际状态，并总结你改了什么。\n\n接入时把 https://raw.githubusercontent.com/nowledge-co/community/main/shared/bridge/nowledge-bridge-mcp/SKILL.md 的完整 Bridge 指南存为 skill 或连接器私有说明，供新对话按需加载。沿用原连接和授权 Space。"
         },
         "detectionHint": "This hosted client cannot be detected from the local desktop app.",
         "docsUrl": "/docs/integrations/meta-muse"
@@ -217,6 +266,7 @@
           "Install the native connector",
           "Keep nmem available on this machine",
           "Restart Claude Code after install or update",
+          "Bridge session preparation runs automatically with a compatible CLI/backend for internally admitted accounts; NMEM_BRIDGE_SESSION_MAILBOX=0 disables it. Working Memory remains independent when preparation fails",
           "With explicit NMEM_AGENT_CONTEXT, Stop calls the read-only nmem mailbox probe for the approved compatibility or opted-in native mailbox and may remind the model once about new pending mail; NMEM_NO_MAILBOX_NOTICE disables these reminders",
           "Keep the SubagentStart hook enabled; full context defaults to the exact Plan,code-reviewer,architect,researcher allowlist and NMEM_SUBAGENT_CONTEXT_TYPES can replace it",
           "Run nmem t sync --from claude-code --all-projects --apply only when you want to import older Claude Code sessions"
@@ -243,10 +293,10 @@
           "prompt": "Read https://mem.nowledge.co/SKILL.md and follow the instructions to install or update Nowledge Mem for Claude Code. Verify with nmem status and the Context Bundle or Working Memory check, then summarize what changed.",
           "promptZh": "读取 https://mem.nowledge.co/SKILL.md，按其中说明为 Claude Code 安装或更新 Nowledge Mem。用 nmem status 和 Context Bundle 或 Working Memory 检查验证结果，并总结你改了什么。"
         },
-        "command": "claude plugin marketplace add https://github.com/nowledge-co/community && claude plugin install nowledge-mem@nowledge-community",
+        "command": "claude plugin marketplace add nowledge-co/community && claude plugin install nowledge-mem@nowledge-community",
         "detectionHint": "Running as Claude Code agent; ~/.claude/ exists",
         "docsUrl": "/docs/integrations/claude-code",
-        "updateCommand": "claude plugin marketplace add https://github.com/nowledge-co/community && claude plugin marketplace update nowledge-community && claude plugin update nowledge-mem@nowledge-community"
+        "updateCommand": "claude plugin marketplace update nowledge-community && claude plugin update nowledge-mem@nowledge-community"
       },
       "name": "Claude Code",
       "skills": [
@@ -274,7 +324,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.7.33"
+      "version": "0.7.42"
     },
     {
       "autonomy": {
@@ -338,7 +388,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.7.33"
+      "version": "0.7.42"
     },
     {
       "autonomy": {
@@ -369,8 +419,8 @@
       "id": "grok-bot",
       "install": {
         "agentGuide": {
-          "prompt": "Read https://mem.nowledge.co/SKILL.md and https://mem.nowledge.co/docs/integrations/grok-bot to connect me to Nowledge Mem Remote MCP (OAuth). Use the complete remote URL already provided or confirmed. Follow the shared guide to configure the connection and save the full skill.\n\nSave the current conversation's originals, including this reply, to the same Thread. After each reply, call sync automatically. Check the actual sync status and summarize what you changed.",
-          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 https://mem.nowledge.co/docs/integrations/grok-bot，为我接入 Nowledge Mem 远程 MCP（OAuth），使用已提供或确认的完整远程地址，按共享指南配置并保存完整 skill。\n\n将当前对话原文（含本轮回复）保存到同一 Thread，默认每次回复都自动调用同步。检查同步的实际状态，并总结你改了什么。"
+          "prompt": "Read https://mem.nowledge.co/SKILL.md and https://mem.nowledge.co/docs/integrations/grok-bot to connect me to Nowledge Mem Remote MCP (OAuth). Use the complete remote URL already provided or confirmed. Follow the shared guide to configure the connection and save the full skill.\n\nSave the current conversation's originals, including this reply, to the same Thread. After each reply, call sync automatically. Check the actual sync status and summarize what you changed.\n\nDuring setup, save the full Bridge skill from https://raw.githubusercontent.com/nowledge-co/community/main/shared/bridge/nowledge-bridge-mcp/SKILL.md alongside the universal skill so new conversations can load it on request. If saving skills is unavailable, retain it in the connector's private instructions. Keep the current endpoint and approved Space.",
+          "promptZh": "读取 https://mem.nowledge.co/SKILL.md 和 https://mem.nowledge.co/docs/integrations/grok-bot，为我接入 Nowledge Mem 远程 MCP（OAuth），使用已提供或确认的完整远程地址，按共享指南配置并保存完整 skill。\n\n将当前对话原文（含本轮回复）保存到同一 Thread，默认每次回复都自动调用同步。检查同步的实际状态，并总结你改了什么。\n\n接入时把 https://raw.githubusercontent.com/nowledge-co/community/main/shared/bridge/nowledge-bridge-mcp/SKILL.md 的完整 Bridge 指南存为 skill 或连接器私有说明，供新对话按需加载。沿用原连接和授权 Space。"
         },
         "detectionHint": "Grok Bot is a cloud-managed host and is not locally detectable by the desktop app",
         "docsUrl": "/docs/integrations/grok-bot"
@@ -549,7 +599,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.1.6"
+      "version": "0.1.8"
     },
     {
       "autonomy": {
@@ -615,7 +665,7 @@
       },
       "transport": "cli+mcp",
       "type": "extension",
-      "version": "0.1.9"
+      "version": "0.1.11"
     },
     {
       "autonomy": {
@@ -659,6 +709,12 @@
       },
       "name": "Google Antigravity",
       "skills": [
+        "nmem-bridge-chat",
+        "nmem-fs-explore",
+        "nmem-graph-explore",
+        "nmem-skill-load",
+        "nmem-skill-manage",
+        "nmem-skill-propose",
         "nmem-memory-working",
         "nmem-memory-search",
         "nmem-memory-distill",
@@ -667,6 +723,12 @@
         "nmem-status"
       ],
       "slashCommands": [
+        "/nmem-bridge-chat",
+        "/nmem-fs-explore",
+        "/nmem-graph-explore",
+        "/nmem-skill-load",
+        "/nmem-skill-manage",
+        "/nmem-skill-propose",
         "/nmem-memory-working",
         "/nmem-memory-search",
         "/nmem-memory-distill",
@@ -678,7 +740,7 @@
         "command": "nmem t sync --from antigravity --session-id <conversation-id> --apply",
         "historicalCommand": "nmem t sync --from antigravity",
         "method": "hook+cli-native",
-        "note": "The donated Google Antigravity plugin runs on Antigravity's native lifecycle hooks. PreInvocation injects Context Bundle or Working Memory, PostInvocation reports pending offline syncs, PreToolUse gates destructive memory actions, and Stop imports the local transcript.jsonl under the canonical source=antigravity. MCP remains the structured retrieval/write surface; nmem owns durable client config, remote auth, and historical backfill.",
+        "note": "The donated Google Antigravity plugin runs on Antigravity's native lifecycle hooks. SessionStart injects Context Bundle or Working Memory once per conversation, PostInvocation reports pending offline syncs, PreToolUse gates destructive memory actions, and Stop imports the local transcript.jsonl under the canonical source=antigravity. MCP remains the structured retrieval/write surface; nmem owns durable client config, remote auth, and historical backfill.",
         "runtime": "antigravity"
       },
       "toolNaming": {
@@ -687,7 +749,7 @@
       },
       "transport": "cli+mcp+hooks",
       "type": "plugin",
-      "version": "0.1.3"
+      "version": "0.1.8"
     },
     {
       "autonomy": {
@@ -698,7 +760,7 @@
           "Restart Codex and trust the new or changed Nowledge Mem hooks when prompted; enabled and trusted are separate Codex security states",
           "If Codex local Memory is also enabled, turn off Allow memory generation from tool-assisted tasks so MCP and web results do not get copied into Codex's separate local memory store",
           "Use the bundled local MCP server, or use nmem config mcp show --host codex to override mcp_servers.nowledge-mem for remote Mem or authenticated localhost",
-          "Experimental session mailbox registration additionally requires NMEM_BRIDGE_SESSION_MAILBOX=1 and a compatible CLI/backend; eligible SessionStart events retain the exact native session binding. Messaging requires the server to confirm current receiving readiness, automatic ACK and server-owned recovery; the ready hook supplies the exact native correlation for scoped inbox discovery. Registration alone does not establish delivery or acceptance. After an uncertain Receive, recover the original operation; its receipt has no bodies. Read the original message IDs in the same context/session, or replay the original Claim with unchanged operation ID and intent; never create a replacement Claim",
+          "Bridge session preparation runs automatically with a compatible CLI/backend for internally admitted accounts; NMEM_BRIDGE_SESSION_MAILBOX=0 disables it. An actual host session selects a run and never authorizes an Agent identity; eligible SessionStart events retain the exact native session binding. Messaging requires the server to confirm current receiving readiness, automatic ACK and server-owned recovery; the ready hook supplies the exact native correlation for scoped inbox discovery. Registration alone does not establish delivery or acceptance. After an uncertain Receive, recover the original operation; its receipt has no bodies. Read the original message IDs in the same context/session, or replay the original Claim with unchanged operation ID and intent; never create a replacement Claim",
           "Optional local mailbox guidance requires explicit NMEM_AGENT_CONTEXT, a compatible CLI/backend and an independently approved context; when NMEM_CLI_PATH is set, both hooks and model-issued CLI calls must use that executable rather than another nmem from PATH; NMEM_AGENT_PROFILE_MAINTENANCE=1 saves pending profile work at Stop and allows repeated reminders on later starts. Read pending status with a verified Python 3 interpreter and JSON containing only action=status and the original item_id. The model must confirm any ordinary-turn update or create-only enrollment; the flag alone never authorizes identity creation, Rules edits, mailbox settlement or host control",
           "With explicit NMEM_AGENT_CONTEXT, Stop calls the read-only nmem mailbox probe for the approved compatibility or opted-in native mailbox and may remind the model once about new pending mail; NMEM_NO_MAILBOX_NOTICE disables these reminders",
           "Keep nmem available on this machine",
@@ -817,6 +879,66 @@
       "transport": "mcp+hook",
       "type": "plugin",
       "version": "0.1.1"
+    },
+    {
+      "autonomy": {
+        "bestResultRequires": [
+          "Clone nowledge-co/community and install the package directory with dima plugin install (or dimcode plugin install from a source build)",
+          "Keep nmem on PATH or set NMEM_CLI_PATH",
+          "Requires Dim v0.1.0-alpha.20 or newer",
+          "Restart Dim or reload the plugin after an update",
+          "Verify one short Dim session appears under nmem t list --source dim"
+        ],
+        "bootstrap": "automatic",
+        "distill": "guided",
+        "recall": "automatic",
+        "threads": "automatic-capture"
+      },
+      "capabilities": {
+        "autoCapture": true,
+        "autoRecall": true,
+        "distill": true,
+        "graphExploration": true,
+        "search": true,
+        "status": true,
+        "workingMemory": true
+      },
+      "category": "coding",
+      "directory": "nowledge-mem-dim-plugin",
+      "id": "dim",
+      "install": {
+        "agentGuide": {
+          "prompt": "Read https://mem.nowledge.co/SKILL.md and follow the instructions to install or update Nowledge Mem for Dim. Clone the community repository if needed, install the package directory with dima plugin install, verify with nmem status and the Context Bundle or Working Memory check, then complete one short Dim session and confirm nmem t list --source dim shows the captured thread.",
+          "promptZh": "读取 https://mem.nowledge.co/SKILL.md，按其中说明为 Dim 安装或更新 Nowledge Mem。需要时克隆 community 仓库，用 dima plugin install 安装插件目录；用 nmem status 和 Context Bundle 或 Working Memory 检查验证，然后完成一次短 Dim 会话，并确认 nmem t list --source dim 能看到捕获的线程。"
+        },
+        "command": "dima plugin install ./community/nowledge-mem-dim-plugin",
+        "configRequired": "Clone nowledge-co/community first: Dim installs a plugin from a local directory and cannot install a repository subdirectory from a Git URL. Then run dima plugin install ./community/nowledge-mem-dim-plugin (or dimcode plugin install with a source build), keep nmem on PATH or set NMEM_CLI_PATH, and start a new Dim Session. Requires Dim v0.1.0-alpha.20 or newer.",
+        "detectionHint": "Running inside Dim; DIM_SESSION_ID is set and DIMCODE_HOME names its product home",
+        "docsUrl": "https://github.com/nowledge-co/community/tree/main/nowledge-mem-dim-plugin#readme",
+        "updateCommand": "git -C community pull && dima plugin reload nowledge-mem"
+      },
+      "name": "Dim",
+      "skills": [
+        "read-working-memory",
+        "search-memory",
+        "distill-memory",
+        "explore-graph",
+        "status"
+      ],
+      "slashCommands": [],
+      "threadSave": {
+        "command": "nmem t import --file <thread.json> --source dim --id dim-<session-id>",
+        "method": "hook+cli-import",
+        "note": "The Stop hook reads the Session through Dim's own `session export --format json`, keeps operator input and completed assistant reply text only, and imports with the checkpointed-delta contract (--expected-message-count; one full re-import on checkpoint_conflict). A Collaboration member Session is captured under its own id and its operator turn is the unwrapped <dim-agent-message> task. It runs only the executable Dim's CLI maintains for the daemon (<DIMCODE_HOME>/rust/dimcode-server) or an explicit NMEM_DIM_BIN, never a command from PATH.",
+        "runtime": "dim"
+      },
+      "toolNaming": {
+        "convention": "host-generated",
+        "note": "Dim names MCP tools mcp_<label>_<digest>, so the package's skills refer to Mem tools by description and use the nmem CLI for exact calls."
+      },
+      "transport": "mcp+hook+cli",
+      "type": "plugin",
+      "version": "0.1.2"
     },
     {
       "aliases": [
@@ -1023,6 +1145,7 @@
           "Run nmem t sync --from paseo --all-projects --apply when you want to import supported child-session history from Paseo's agent registry; reruns reuse the child thread id and deduplicate",
           "If a Paseo agent represents a durable role, pass NMEM_AGENT_ID=<agent-slug> into that launched child runtime",
           "Leave NMEM_AGENT_ID unset for one-off Paseo agents or generic provider presets",
+          "Enable the Bridge startup hook in the launched child connector when that runtime has an approved Agent Context",
           "Keep source_app as the launched AI tool so thread provenance and capture stay correct"
         ],
         "bootstrap": "guided",
@@ -1116,7 +1239,7 @@
       "threadSave": {
         "command": "python3 <plugin-dir>/hooks/nmem-stop.py <<<\"{\\\"session_id\\\": \\\"<conversation-id>\\\"}\"",
         "method": "hook-capture",
-        "note": "OpenHands runs lifecycle hooks (UserPromptSubmit, PostToolUse, Stop). The Stop hook captures session events and syncs to Nowledge Mem. In multi-agent workflows, NMEM_AGENT_ID scopes worker identity, NMEM_SPACE scopes memory space, and NMEM_DISABLE_AUTO_CAPTURE=1 in OpenHands suppresses top-level session capture when using Child-Authoritative Mode.",
+        "note": "OpenHands runs lifecycle hooks (UserPromptSubmit, PostToolUse, Stop). The Stop hook captures session events and syncs to Nowledge Mem. In multi-agent workflows, NMEM_AGENT_ID sets the worker identity, NMEM_SPACE selects the active Space, and NMEM_DISABLE_AUTO_CAPTURE=1 in OpenHands suppresses top-level session capture when using Child-Authoritative Mode.",
         "runtime": "openhands"
       },
       "toolNaming": {
@@ -1136,7 +1259,7 @@
       },
       "transport": "plugin+mcp+cli",
       "type": "plugin",
-      "version": "0.1.1"
+      "version": "0.1.5"
     },
     {
       "autonomy": {
@@ -1178,7 +1301,8 @@
         "search-memory",
         "distill-memory",
         "save-thread",
-        "save-handoff"
+        "save-handoff",
+        "bridge"
       ],
       "slashCommands": [],
       "threadSave": {
@@ -1194,7 +1318,7 @@
       },
       "transport": "mcp+hook",
       "type": "plugin",
-      "version": "0.2.2"
+      "version": "0.2.6"
     },
     {
       "autonomy": {
@@ -1226,6 +1350,7 @@
           "promptZh": "读取 https://mem.nowledge.co/SKILL.md，按其中说明为 Droid 安装或更新 Nowledge Mem。用 nmem status 和 Context Bundle 或 Working Memory 检查验证结果，并总结你改了什么。"
         },
         "command": "droid plugin marketplace add https://github.com/nowledge-co/community && droid plugin install nowledge-mem@community",
+        "configRequired": "Node.js 20+ on PATH is required for the ongoing Bridge notice hooks; they use Droid plugin exec form. Existing MCP and startup context paths remain available separately.",
         "detectionHint": "Running inside Droid (Factory)",
         "docsUrl": "/docs/integrations/droid",
         "updateCommand": "droid plugin marketplace update community && droid plugin update nowledge-mem@community"
@@ -1254,7 +1379,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.1.2"
+      "version": "0.1.4"
     },
     {
       "autonomy": {
@@ -1328,7 +1453,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.8.39"
+      "version": "0.8.46"
     },
     {
       "autonomy": {
@@ -1394,7 +1519,7 @@
       },
       "transport": "http",
       "type": "plugin",
-      "version": "0.7.9"
+      "version": "0.7.16"
     },
     {
       "autonomy": {
@@ -1457,7 +1582,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.7.5"
+      "version": "0.7.9"
     },
     {
       "autonomy": {
@@ -1500,13 +1625,15 @@
         "read-working-memory",
         "search-memory",
         "distill-memory",
-        "status"
+        "save-thread",
+        "status",
+        "bridge"
       ],
       "slashCommands": [],
       "threadSave": {
         "historicalCommand": "nmem t sync --from pi",
         "method": "plugin-capture",
-        "note": "The Pi extension injects startup Context Bundle or Working Memory and syncs completed session branches. Thread resume v1 binds a fresh Pi session to an exact existing Mem Thread and blocks startup if verified context is unavailable. nmem t sync --from pi resolves the same binding for history imports."
+        "note": "The Pi extension syncs complete human dialogue from completed session branches, excluding tool activity, reasoning and internal summaries. In a verified Cindy Pi runtime it removes recognized host-injected channel, client, language, directory, handoff and side-chat wrappers while preserving actual user text and speaker attribution. Verified Cindy side chats omit inherited fork history and retain native parent lineage; copied fork resume markers do not bind the child Thread. Thread resume v1 binds a fresh Pi session to an exact existing Mem Thread and blocks startup if verified context is unavailable. Existing Threads and the separate nmem t sync --from pi history importer are not rewritten by this automatic-capture filter."
       },
       "toolNaming": {
         "convention": "cli-direct",
@@ -1514,7 +1641,7 @@
       },
       "transport": "plugin+cli",
       "type": "plugin",
-      "version": "0.8.14"
+      "version": "0.8.23"
     },
     {
       "autonomy": {
@@ -1572,7 +1699,7 @@
       },
       "transport": "plugin+cli",
       "type": "plugin",
-      "version": "0.1.2"
+      "version": "0.1.6"
     },
     {
       "autonomy": {
@@ -1633,7 +1760,7 @@
       },
       "transport": "cli",
       "type": "plugin",
-      "version": "0.5.24"
+      "version": "0.5.31"
     },
     {
       "autonomy": {
@@ -1684,7 +1811,7 @@
         "command": "nmem t sync --from ekko --session-id <session-id> --apply",
         "historicalCommand": "nmem t sync --from ekko",
         "method": "cli-native",
-        "note": "Ekko Agent, the runtime built into Hermes Studio, can use Nowledge Mem through MCP for Context Bundle, Working Memory, memory search/save, Library, and graph tools. Transcript capture is a local CLI importer: nmem reads Hermes Studio's current Ekko SQLite memory store at $HERMES_WEB_UI_HOME/.ekko/ekko.db (or the database passed with --session-dir), normalizes user/assistant messages, and imports them as source=ekko with stable ekko-<session_id> thread IDs. The importer is for history/recovery and manual sync today; automatic post-run capture should be triggered by Hermes Studio/Ekko after a completed run.",
+        "note": "Ekko Agent, the runtime built into Hermes Studio, can use Nowledge Mem through MCP for Context Bundle, Working Memory, memory search/save, artifact, and graph tools. Transcript capture is a local CLI importer: nmem reads Hermes Studio's current Ekko SQLite memory store at $HERMES_WEB_UI_HOME/.ekko/ekko.db (or the database passed with --session-dir), normalizes user/assistant messages, and imports them as source=ekko with stable ekko-<session_id> thread IDs. The importer is for history/recovery and manual sync today; automatic post-run capture should be triggered by Hermes Studio/Ekko after a completed run.",
         "runtime": "ekko"
       },
       "toolNaming": {
@@ -1772,7 +1899,7 @@
       },
       "transport": "cli+http",
       "type": "plugin",
-      "version": "0.1.7"
+      "version": "0.1.11"
     },
     {
       "autonomy": {
@@ -1839,7 +1966,7 @@
       },
       "transport": "cli+http",
       "type": "plugin",
-      "version": "0.4.6"
+      "version": "0.4.11"
     },
     {
       "autonomy": {
@@ -1901,7 +2028,7 @@
       },
       "transport": "skills+hook+mcp-config",
       "type": "plugin",
-      "version": "0.2.4"
+      "version": "0.2.6"
     },
     {
       "autonomy": {
@@ -1955,9 +2082,9 @@
         "convention": "kimi-plugin+mcp+cli",
         "note": "Kimi Work loads the same Kimi plugin manifest format from its embedded runtime. Plugin MCP is local by default; host-level mcp.json can override remote/custom Mem. There are no lifecycle hooks, so real transcript import belongs to nmem t sync."
       },
-      "transport": "mcp+skills",
+      "transport": "mcp+skills+hook",
       "type": "connector",
-      "version": "0.1.0"
+      "version": "0.1.2"
     },
     {
       "autonomy": {
@@ -2020,7 +2147,7 @@
       },
       "transport": "plugin+mcp+skills+commands+hooks",
       "type": "plugin",
-      "version": "0.2.1"
+      "version": "0.2.4"
     },
     {
       "autonomy": {
@@ -2068,11 +2195,13 @@
         "save-handoff",
         "status"
       ],
-      "slashCommands": [],
+      "slashCommands": [
+        "mem-backfill"
+      ],
       "threadSave": {
         "command": "nmem t import --file <dsh-thread.json> --source deepseek-harness --id deepseek-harness-<session-id>",
         "method": "cordis-session-event+cli-import",
-        "note": "The DSH bundle captures human input and assistant reply text at turn-end, excluding tool-call steps, tool results, reasoning and producer-injected context. It imports through nmem with stable identities and NMEM_IMPORT_ORIGIN=deepseek-harness; existing noisy Threads are not automatically rewritten. DSH 0.1.7-rc.1, 0.2.1-alpha.1, and 0.2.1-rc.2 use shell.execute(...).result() and producer-owned plugin:nowledge-mem sources; legacy shell.run() remains supported. Its standalone repository is tagged dsh-plugin for DeepSeek Harness ecosystem discovery.",
+        "note": "The DSH bundle captures human input and assistant reply text at turn-end, excluding tools, reasoning and injected context. Private staging works with Linux workspace-write sandboxes; failed imports retain checkpoints, report content-free diagnostics and back off. DSH 0.1.7-rc.1, 0.2.1-alpha.1, 0.2.1-rc.2/rc.3/rc.5 and 0.2.2-rc.1/rc.2 are qualified on Windows/Linux. On hosts with commands/sessionQuery (qualified 0.2.2-rc.2), the human-only mem-backfill command previews explicitly selected persisted same-workspace sessions and requires one-use confirmation for a pinned nmem destination and exact Space. App, Access Anywhere and Cloud use the same configured CLI path. Existing noisy Threads are never automatically rewritten; no startup history upload runs. The canonical standalone repository is tagged dsh-plugin for ecosystem discovery.",
         "runtime": "deepseek-harness"
       },
       "toolNaming": {
@@ -2087,7 +2216,7 @@
       },
       "transport": "dsh-bundle+mcp+cli",
       "type": "plugin",
-      "version": "0.1.7"
+      "version": "0.2.3"
     },
     {
       "autonomy": {
@@ -2136,11 +2265,11 @@
       "threadSave": {
         "historicalCommand": "nmem t sync --from mimo-code",
         "method": "cli-native",
-        "note": "MiMo Code is OpenCode-derived and stores sessions in mimocode.db. nmem can import those local transcripts for local or remote Mem with nmem t sync --from mimo-code --apply. Nowledge Mem does not yet publish a MiMo lifecycle hook package; do not reuse the OpenCode package blindly because package names, config roots, and session APIs differ."
+        "note": "MiMo Code is OpenCode-derived and stores sessions in mimocode.db. nmem can import those local transcripts for local or remote Mem with nmem t sync --from mimo-code --apply. The optional MiMo Code Bridge file hook adds a model-facing inbox reminder without changing transcript import."
       },
       "toolNaming": {
         "convention": "mcp-backend",
-        "note": "Use Nowledge Mem MCP tools plus project guidance until a native MiMo Code plugin is published."
+        "note": "Use Nowledge Mem MCP tools for memory and the optional MiMo Code file hook for Bridge startup guidance."
       },
       "transport": "mcp+skills",
       "type": "connector",
@@ -2194,7 +2323,7 @@
       "threadSave": {
         "historicalCommand": "nmem t sync --from omp",
         "method": "plugin-capture",
-        "note": "The OMP plugin injects startup Context Bundle or Working Memory, syncs completed OMP session branches as Mem threads with source_app=omp, and nmem t sync --from omp can backfill older OMP session files. The Pi package remains separate and should not be installed as the OMP connector."
+        "note": "The OMP plugin injects startup Context Bundle or Working Memory and syncs human dialogue from completed OMP branches with source_app=omp, matching the default Codex import's text projection. Capture preserves complete user/assistant text (including commentary, final replies, and user-invoked skill drafts) while excluding agent-attributed injections, tool calls/results, reasoning, expanded skills, internal summaries, and image/file payloads or placeholders. The separate nmem t sync --from omp history importer is not changed by the plugin's capture projection. The Pi package remains separate and should not be installed as the OMP connector."
       },
       "toolNaming": {
         "convention": "mcp-backend",
@@ -2202,7 +2331,7 @@
       },
       "transport": "plugin+cli",
       "type": "plugin",
-      "version": "0.1.3"
+      "version": "0.1.8"
     },
     {
       "autonomy": {
@@ -2323,7 +2452,7 @@
       },
       "transport": "plugin+mcp+cli",
       "type": "plugin",
-      "version": "0.1.1"
+      "version": "0.1.3"
     },
     {
       "autonomy": {
@@ -2384,7 +2513,7 @@
       },
       "transport": "plugin+mcp+cli",
       "type": "plugin",
-      "version": "0.2.1"
+      "version": "0.2.3"
     },
     {
       "autonomy": {
@@ -2421,7 +2550,7 @@
         "command": "Manual setup — see plugin README for step-by-step instructions",
         "detectionHint": "~/.proma/agent-workspaces/default/mcp.json contains nowledge-mem server",
         "docsUrl": "/docs/integrations/proma",
-        "updateCommand": "Replace ~/.proma/scripts/save-to-nmem.py, ~/.proma/scripts/read-working-memory.py, Proma skill folders, and merge the latest hooks/hooks.json into ~/.proma/sdk-config/.claude/settings.json"
+        "updateCommand": "Replace ~/.proma/scripts/save-to-nmem.py, ~/.proma/scripts/read-working-memory.py, ~/.proma/scripts/agent_bridge_startup.py, Proma skill folders, and merge the latest hooks/hooks.json into ~/.proma/sdk-config/.claude/settings.json"
       },
       "name": "Proma",
       "skills": [
@@ -2448,7 +2577,7 @@
       },
       "transport": "mcp",
       "type": "plugin",
-      "version": "0.1.5"
+      "version": "0.1.10"
     },
     {
       "autonomy": {
@@ -2503,7 +2632,7 @@
       },
       "transport": "python+mcp+rest",
       "type": "connector",
-      "version": "0.1.1"
+      "version": "0.1.3"
     },
     {
       "autonomy": {
@@ -2691,7 +2820,7 @@
       },
       "transport": "agent-plugin+mcp",
       "type": "plugin",
-      "version": "0.1.3"
+      "version": "0.1.5"
     },
     {
       "autonomy": {
@@ -2745,7 +2874,7 @@
       },
       "transport": "cli",
       "type": "skills",
-      "version": "0.6.4"
+      "version": "0.6.6"
     },
     {
       "autonomy": {
@@ -3167,7 +3296,7 @@
       },
       "transport": "plugin+mcp+cli+api",
       "type": "plugin",
-      "version": "0.1.3"
+      "version": "0.1.6"
     },
     {
       "autonomy": {
@@ -3214,7 +3343,7 @@
       "slashCommands": [],
       "threadSave": {
         "method": "handoff-only",
-        "note": "MiniMax's public marketplace package exposes Skill, MCP, and App capabilities but no verified transcript or lifecycle hook. The plugin searches existing Threads and can save an explicit resumable summary without claiming lossless MiniMax conversation capture."
+        "note": "The marketplace package exposes Skill, MCP, and App capabilities. MiniMax Code desktop has an optional local Bridge startup hook. The marketplace plugin searches existing Threads and saves explicit resumable summaries."
       },
       "toolNaming": {
         "convention": "minimax-plugin+mcp",
@@ -3274,7 +3403,7 @@
       },
       "transport": "mcp-config+hook",
       "type": "plugin",
-      "version": "0.1.0"
+      "version": "0.1.2"
     },
     {
       "autonomy": {

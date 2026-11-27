@@ -8,15 +8,19 @@ an Agent, and mailbox delivery does not establish model visibility or agreement.
 
 SessionStart supplies read-only `host_args` from the real host even when optional
 mailbox inspection is off. This identifies only the host session, never Agent
-identity, permission, proof or readiness. Combine the existing approved
-`--agent-context=<name>`, `bridge session` and these literal host arguments.
-A verified optional original-session observation can also supply the complete
-`session_args` prefix. Prepend the configured `NMEM_CLI_PATH` executable
+identity, permission, proof or readiness. A verified automatic startup result
+supplies the complete `session_args` prefix, including its restored Context.
+Reuse it without creating a Context or updating identity during startup.
+If this installed CLI supports ordinary-login automatic preparation, combine
+`bridge session`, these literal host arguments and `prepare`; it resolves the
+existing role binding or reports the actual missing prerequisite. A separately
+approved named Context remains an exact role/Space constraint, not an enrollment
+action. The original-session observation can also supply `session_args`. Prepend the configured `NMEM_CLI_PATH` executable
 (otherwise `nmem`) and `--json`; append the selected action. Do not evaluate
 vectors in a shell, and keep that executable for returned command vectors.
 
 If the observation is absent, obtain the real correlation from the supported
-host integration and reuse the already approved Context. Never substitute a
+host integration and preserve any already approved Context. Never substitute a
 role, nickname, another session ID or an Agent mailbox. Missing correlation or
 approval is a specific prerequisite, not permission to enroll another identity.
 
@@ -25,6 +29,32 @@ installed client lacks them, explain that it needs a containing client version.
 An unsupported Local/self-hosted backend remains outside this Cloud path; do not
 change connections or substitute an Agent inbox. A failed modern request never
 permits a fallback send through an older command.
+
+## Contact a window by name
+
+“Let this window receive reviews as release reviewer” refers to this running
+session. Check the installed session help for `find` and `prepare --help` for
+`--name`. If supported, append `prepare --name=<requested name>` to this
+window’s session arguments. Confirm both `delivery_ready: true` and
+`name_state: published` before telling the user it can be found by that name.
+If publication is unconfirmed, keep the same window and use the reported
+next action. Do not register another identity.
+
+“Ask release reviewer to look at this change” uses the **sending** window’s
+session arguments with `find -- <exact name>`. Search its approved Space.
+If returned, execute `prepare_args` and then `find_args` to prepare the sender
+and continue. For a unique match, append one `--body=<request>` argument to
+the card’s `send_args_prefix`. For multiple or partial results, follow
+`next_args` as needed and confirm the intended window from its member and host.
+Never send to every match. Receive and reply in the original exchange below.
+
+If the installed CLI lacks this feature, explain that this version cannot
+publish or find a window by name and stop the name search there. Checking role
+rosters across Spaces, the sender’s inbox, or saved connections cannot locate
+that window. Offer the existing contact exchange below
+when both sessions can receive. If the service reports that it cannot qualify
+this receiver, describe it as registered with receiving unconfirmed. Keep the
+original session and report its next action.
 
 ## Prepare and exchange a contact
 
@@ -95,3 +125,9 @@ Unknown, expired, erased or inaccessible outcomes stay explicit. Do not switch
 identity, Context, Space, API destination or proof to make recovery succeed.
 Use finite ordinary task boundaries for checking mail; no persistent polling,
 automatic wakeup or execution is implied.
+
+Automatic native preparation applies only when the configured CLI confirms a
+Cloud backend through its typed status response. Local connections keep their
+existing mailbox and Working Memory behavior; an absent or unknown backend does
+not authorize a Cloud preparation attempt. This passive check and preparation
+share the optional startup budget.

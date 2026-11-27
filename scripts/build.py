@@ -90,9 +90,11 @@ def copy_overlay(package: Path, overlay: Path) -> None:
             target.chmod(0o755 if source.stat().st_mode & 0o111 else 0o644)
 
 
-def patch_text(path: Path, old: str, new: str) -> None:
+def patch_text(path: Path, old: str, new: str, *, required: bool = True) -> None:
     text = path.read_text(encoding="utf-8")
     if old not in text:
+        if not required:
+            return
         raise ValueError(f"Upstream adapter anchor changed: {path.name}")
     path.write_text(text.replace(old, new), encoding="utf-8")
 
@@ -128,7 +130,7 @@ def adapt_local(package: Path, personal: dict) -> None:
     installer = package / "scripts" / "install_hooks.py"
     target = personal["local_name"] + "@" + personal["marketplace"]
     patch_text(installer, "nowledge-mem@nowledge-community", target)
-    patch_text(installer, "nowledge-mem@local", target)
+    patch_text(installer, "nowledge-mem@local", target, required=False)
     validator = package / "scripts" / "validate-plugin.mjs"
     patch_text(validator, 'manifest.name !== "nowledge-mem"', 'manifest.name !== ' + json.dumps(personal["local_name"]))
     changelog = package / "CHANGELOG.md"

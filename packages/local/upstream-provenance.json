@@ -1,7 +1,7 @@
 {
   "adapter_version": "0.1.2",
-  "commit": "20d9c1e1476ef410a1c92455f2ff60fc69a88c24",
+  "commit": "db54a8a56ce835c9c77e95a7fca4ee9ad3f601f1",
   "path": "nowledge-mem-codex-plugin",
   "repository": "https://github.com/nowledge-co/community.git",
-  "version": "0.1.47"
+  "version": "0.1.58"
 }

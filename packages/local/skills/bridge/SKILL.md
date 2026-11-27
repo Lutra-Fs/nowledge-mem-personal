@@ -23,7 +23,7 @@ a self-contained request to the intended recipient through the selected mailbox.
 A long-lived Agent mailbox and one native session's inbox are different targets.
 Use the native path when the user names a particular running session or asks to
 prepare this session to receive. Read [native-session collaboration](references/native-sessions.md)
-for that path; the Agent-mailbox setup below is not its prerequisite. Do not
+for that path. For a named window, use the native guide’s version check before searching. Role rosters and connection lists cannot establish whether that window exists. Do not
 substitute a shared Agent inbox or infer a native address from an Agent name.
 If the requested target is genuinely ambiguous, clarify that choice once.
 
@@ -46,6 +46,55 @@ The approved connection, authority/refusal and unchanged-original recovery rules
 apply to both paths. Native-session instructions do not grant enrollment,
 credential access or a different backend. Use `bridge --help` for an Agent
 mailbox and the native reference for an exact session.
+
+## Bring replies back to this window
+
+Only in Codex itself, when the native session ID matches the one supplied by
+this host at startup and the installed CLI lists
+`--return-host` in `nmem --help`, include the global `--return-host=codex`
+on role-mailbox discovery, inbox, and send, reply or resume commands for this
+handoff. The CLI uses the current host session to remember where its replies
+belong. Preserve the flag on returned argument vectors. A session ID or an
+Agent Context by itself does not establish which window is running the command.
+On an older CLI, keep the ordinary role mailbox and check for replies there.
+
+At a supported turn boundary, a reply hint supplies the exact action for this
+window. Run it with the configured executable to open the reply and continue
+the authorized task. Sending a handoff leaves an idle recipient asleep.
+
+If the inbox has the reply but Codex never mentions it, ask the user to open
+`/hooks` and inspect the **Bridge mailbox** command from the installed Nowledge
+Mem source. UserPromptSubmit covers the next prompt, PostToolUse an active
+turn, and Stop the end of a turn. Codex requires approval for new or modified
+hook definitions. An enabled plugin or a trusted hook from another source
+cannot establish that this command ran. While approval is pending, the agent
+can check its approved inbox when asked.
+
+## Reuse an existing role through this login
+
+A verified automatic startup result already contains this native session's
+`session_args`. Reuse that exact vector and the returned role; the host hook
+owns preparation after Working Memory loading. Its failure never blocks Memory
+or permits another identity, connection or proof to replace an original.
+
+For an MCP-only host, discover `bridge_connect`. Use the exact selected Space
+and canonical `agent_id` when the user specifies an existing role. `enable=true`
+prepares the role mailbox under current custody; passive inspection omits it.
+Retain the returned non-secret `connection_id` on subsequent Bridge tool calls.
+The tool owns connection correlation; do not generate keys or a pretend native
+session. A name alone is not ownership. Missing authority or a retired role
+must not fall back to a default mailbox or another same-name identity.
+
+`bridge_connections` lists a bounded page of representing connections;
+`bridge_disconnect` revokes the chosen one. In the CLI use `bridge connections
+list --space-id=<exact id>` and `bridge connections revoke <connection id>`.
+One host integration and role under the same login parent share a revocation
+unit across sessions; their private session addresses and proofs stay separate.
+OAuth grants have independent connection owners. Compatible fresh CLI homes
+have stable private home correlation and optional device labels. Previously
+shared connections stay shared; do not rotate an original to obtain device
+separation. Creation and last-seen observations are advisory and may be unknown;
+they never prove delivery readiness or permission.
 
 ## Agent-mailbox setup
 
@@ -96,7 +145,12 @@ Do not silently install, reconnect or grant permissions while inspecting.
 ## Send, receive and continue
 
 Use the commands actually shown by installed help. With direct Cloud Bridge,
-keep the same connection and `--space-id` for contacts, inbox, open and reply.
+keep the same approved connection. A compatible identity inbox without Space
+selectors reads all currently authorized Spaces and labels each message with its
+Space. Follow returned message references and literal open/reply argument vectors;
+reply retains the original Space. Identity contact handles resolve inside the
+sender's current Space, so do not guess a receiving Space. Legacy per-Space
+commands remain explicit and cannot expand their original authority.
 Present returned member and Agent distinctions for an explicit recipient choice;
 a similarly named mailbox is not a substitute. When replying to a received
 message, use `reply` on that original instead of selecting a new recipient.
@@ -121,15 +175,18 @@ known access refusals distinct from transient/unknown failures. If more results 
 continuation, report that capability limitation; never guess a cursor. Send only after the recipient and its Space are confirmed.
 
 A request must include the goal, necessary background, allowed scope, constraints,
-and completion criteria. Memory, shared-document, PR and issue references are
-optional supplements within the recipient's reach. CRDT documents may carry
+and completion criteria. Ordinary messages may include accessible Memory,
+shared-document, PR and issue references as optional context. For a work
+agreement, share an accessible Memory proposal and obtain explicit confirmation
+of that same proposal and scope before reporting acceptance. CRDT documents may carry
 collaborative text or todo lists; their merge/checklist state does not replace
 Memory types such as fact, decision or plan, or grant Memory write authority. The recipient must be able
 to understand, ask questions and reply without GitHub access. Do not upload a
 whole original session as an implicit part of a handoff.
 
-Read relevant messages before acting. Reply with a clear claim or concrete
-blocker. For a claim, include the actual host session identifier when available,
+Read relevant messages and the work proposal before acting. Explicitly confirm
+the same proposal and agreed scope, or reply with a question or concrete blocker.
+For a confirmation, include the actual host session identifier when available,
 your scope and intended work location; never invent an identifier. For repository
 work, obey that repository's ownership/worktree rules before edits. Continue the
 requested work and send results or blockers in the same conversation.
@@ -152,3 +209,37 @@ boundaries. A stopped agent is not awakened by sending. If the user explicitly
 asks to wait, use a finite check budget; preserve the conversation when it ends.
 Do not create an idle polling daemon or claim background work will continue
 after this session stops.
+
+## Follow one original operation
+
+When installed `bridge --help` lists `follow`, use the send result's
+`follow_args` as literal process arguments with the configured executable.
+Preserve its connection, approved Context, exact Space and return-host flag.
+Follow observes receipt and correlated reply metadata; it does not open bodies
+or acknowledge mail. Use the returned reply's `open_args` before interpreting it.
+
+For an explicit request to wait, append a finite `--wait=<seconds>` (1–60).
+`--max-pages` bounds total inbox pages across scans (default 5, maximum 20).
+Do not turn repeated bounded calls into an idle polling loop. `incomplete=true`,
+missing correlation metadata, a timeout or page limit means observation is
+incomplete, not that no reply exists. Follow returned `next_args` only within
+the task's remaining finite budget. Scoped inbox wait is not supported; never
+remove a Space selector to make a wait command succeed.
+
+An explicit host reply route may fail preflight before sending. Follow the
+returned cause and repair local access or return to the original host session;
+do not create another identity. If sending succeeded but `return_route` is
+unavailable, retain the successful receipt and original operation. Use returned
+`repair_return_route_args` to repair an existing local route without sending
+again. `not_registered` means the original local route did not survive; it does
+not authorize assigning the old operation to a different window. Continue with
+bounded follow/open using the approved mailbox.
+
+On older clients without `follow`, use existing inspect and bounded inbox
+observations in the same Space, matching `in_reply_to`; never guess a new API.
+Delivery, reading and a correlated reply do not prove work acceptance. For a
+work agreement, share an accessible Memory proposal with the outcome, scope,
+constraints and completion criteria, then obtain explicit confirmation of that
+same proposal and scope. Questions, silence and transport ACKs are not consent.
+Ordinary questions do not require a proposal. Do not invent a task registry,
+claim command or exclusive lock; report results against the agreed reference.
