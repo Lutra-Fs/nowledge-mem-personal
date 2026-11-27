@@ -34,10 +34,5 @@ When a task materially depends on remembered context, cite or summarize the retr
 
 ## Per-reply conversation synchronization
 
-Read https://mem.nowledge.co/SKILL.md.
-Default to an automatic sync after each normal assistant reply, including that
-reply's original content in the same Thread. Follow the shared full-snapshot,
-identity, Space and receipt rules. Sync-only status does not trigger another
-sync. No scheduler is required by default. If the host cannot supply originals,
-stable IDs or the tool call for this reply, report automatic sync as not enabled
-and offer explicit sync or supported export. Do not change existing schedules.
+This package does not capture transcripts. Do not synchronize the conversation automatically or after each reply. Only when the user explicitly asks to save or synchronize this conversation, read https://mem.nowledge.co/SKILL.md and perform that one sync, including the reply's original content in the same Thread. Follow the shared full-snapshot, identity, Space and receipt rules. Sync-only status does not trigger another sync. Do not create or change schedules.
+
