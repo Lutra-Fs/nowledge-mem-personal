@@ -110,8 +110,12 @@ def validate(output: Path, *, allow_template: bool = False) -> dict:
                     raise ValueError("A hook does not use the package root.")
     installer = (local / "scripts" / "install_hooks.py").read_text(encoding="utf-8")
     hook_prefix = personal["local_name"] + "@" + personal["marketplace"] + ":hooks/hooks.json:"
-    if hook_prefix not in installer or "nowledge-mem@nowledge-community:hooks" in installer or "nowledge-mem@local:hooks" in installer:
+    if hook_prefix not in installer:
         raise ValueError("The installer hook IDs were not adapted.")
+    for relative in ["scripts/install_hooks.py", "scripts/validate-plugin.mjs", "codex.config.example.toml"]:
+        path = local / relative
+        if path.is_file() and "nowledge-mem@" in path.read_text(encoding="utf-8"):
+            raise ValueError("A setup file still references the upstream plugin name: " + relative)
     cloud = output / "cloud"
     cloud_manifest = read_json(cloud / ".codex-plugin" / "plugin.json")
     if "hooks" in cloud_manifest or "mcpServers" in cloud_manifest or (cloud / "hooks").exists() or (cloud / ".mcp.json").exists():

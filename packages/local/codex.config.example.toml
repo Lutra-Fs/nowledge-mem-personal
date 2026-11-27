@@ -14,19 +14,19 @@ hooks = true
 # builds used a separate plugin_hooks feature gate; scripts/install_hooks.py
 # detects that host capability and adds the legacy flag only when required.
 
-[plugins."nowledge-mem@nowledge-community"]
+[plugins."nowledge-mem-personal-local@nowledge-personal"]
 enabled = true
 
 # Keeps the packaged lifecycle hooks enabled in /hooks. On first install or
 # after a hook changes, Codex will still ask you to review and trust it; enabled
 # and trusted are separate security states.
-[hooks.state."nowledge-mem@nowledge-community:hooks/hooks.json:session_start:0:0"]
+[hooks.state."nowledge-mem-personal-local@nowledge-personal:hooks/hooks.json:session_start:0:0"]
 enabled = true
 
-[hooks.state."nowledge-mem@nowledge-community:hooks/hooks.json:user_prompt_submit:0:0"]
+[hooks.state."nowledge-mem-personal-local@nowledge-personal:hooks/hooks.json:user_prompt_submit:0:0"]
 enabled = true
 
-[hooks.state."nowledge-mem@nowledge-community:hooks/hooks.json:stop:0:0"]
+[hooks.state."nowledge-mem-personal-local@nowledge-personal:hooks/hooks.json:stop:0:0"]
 enabled = true
 
 # Optional Codex local Memory coexistence. The plugin does not change this

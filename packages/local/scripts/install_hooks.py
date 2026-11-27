@@ -424,7 +424,7 @@ def _enabled_nowledge_plugin_sources(config: dict) -> list[str]:
     return sorted(
         name
         for name, options in plugins.items()
-        if name.startswith("nowledge-mem@")
+        if name.startswith("nowledge-mem-personal-local@")
         and isinstance(options, dict)
         and options.get("enabled") is True
     )
