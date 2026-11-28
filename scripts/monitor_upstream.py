@@ -329,6 +329,8 @@ def publish_candidate(api: GitHub, base: Path, report: dict, workspace: Path) ->
             f"Changed tracked files:\n{changed}\n\n"
             "Validation: stdlib tests, candidate build, and template package validation passed "
             "before this PR was created or updated.\n\n"
+            "Walk PERSONAL-DELTAS.md before merging: retire or shrink any personal change "
+            "that this upstream revision solves natively, and re-sync overlays from their source.\n\n"
             "Review the upstream changes and generated packages before merging. "
             "This PR does not install a plugin or change Mem data. "
             "GitHub may require approval before running checks on a GITHUB_TOKEN-created PR.")
