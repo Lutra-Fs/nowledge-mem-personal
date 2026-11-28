@@ -5,7 +5,7 @@
   },
   "files": {
     ".app.json": "c542caf140a5f561b6557ea19ae64785aec3e5dbd246541e4c64b4826bdb1e8d",
-    ".codex-plugin/plugin.json": "ca4a8be99f4aa0692c429a411a93b6d4b0dbbf6b56f3344bd30199dd7007c97c",
+    ".codex-plugin/plugin.json": "106c2f2ca6333e2dc45ada787a229909639aed8782a8d0a78d89e74bd76df7b0",
     "AGENTS.md": "44eeefcd582c3be322745716d14d711a99fe3a67cbf781878d27318fbc8577cb",
     "NOTICE.md": "d2ed854f072eff12e5a454881e27f5bb6308285ab0f11c7fe3823c9749b4314a",
     "PERSONAL-LICENSE": "f5e215854a0b8e38d181ab5d87d92bada8040c212fdc84cc939941a71b9d1563",
@@ -42,17 +42,17 @@
     "skills/search-memory/SKILL.md": "36f48b67959f6bb84d6878e1222f4466a24708bfa32d42c0ee112175ac819557",
     "skills/status/SKILL.md": "c1905a42b8620403cbb4c23a99906f9ede5f9ff9f48a707bb161afe1040192e7",
     "skills/working-memory/SKILL.md": "7ee7dfa9e12c0c299712a4c792f7e52fd3b7e188ee73ffa73012a371f460a98b",
-    "upstream-provenance.json": "f8619b1ea2a7c163aea424c6a5401c53d6106b2853d9fb5837f78148b0134542"
+    "upstream-provenance.json": "5b5ec6bd04059d44fcd6bf98d10f008a9d5657cb9c1bb1098939dc160e4eb8da"
   },
   "personal": {
     "developer_name": "Bill ZHANG",
     "display_name": "Nowledge Mem Personal",
     "name": "dev-6ab0e8b725188191a73e422c9168d70f",
-    "version": "1.1.1"
+    "version": "1.1.2"
   },
   "schema_version": 1,
   "upstream": {
-    "adapter_version": "1.1.1",
+    "adapter_version": "1.1.2",
     "codex_plugin": {
       "path": "nowledge-mem-codex-plugin",
       "version": "0.1.58"

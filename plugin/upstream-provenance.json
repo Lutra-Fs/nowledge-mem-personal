@@ -1,5 +1,5 @@
 {
-  "adapter_version": "1.1.1",
+  "adapter_version": "1.1.2",
   "codex_plugin": {
     "path": "nowledge-mem-codex-plugin",
     "version": "0.1.58"
