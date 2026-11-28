@@ -116,6 +116,9 @@ Unrelated upstream changes do not produce update requests.
 For compatible changes, the monitor updates one review branch and pull request.
 The request contains the new lock and regenerated public packages.
 Candidate packages must pass build and validation checks before that request is published.
+Every review also walks [PERSONAL-DELTAS.md](PERSONAL-DELTAS.md): for each personal change,
+check whether the new upstream revision solves that problem natively and retire the change when it does.
+Overlays are re-synced from their recorded source.
 Incompatible changes produce a review issue.
 The monitor does not merge, install a plugin, or change Mem data.
 

@@ -1,67 +1,171 @@
-# Scoped governance
+# Scoped memory and graph governance
 
-For versions or conflicts, read [evolution-review.md](evolution-review.md) first.
-Keep each governance operation within the requested resource set.
+Read after the pass types in `SKILL.md`; version or conflict work also reads `evolution-review.md`. This file covers crystals, memory types, labels, entities, communities, Rules, and the ontology; its sections stand on their own. It adds Bo's decisions and incident lessons to the official pages on [Crystals](https://mem.nowledge.co/docs/concepts/crystals), [memory lifecycle](https://mem.nowledge.co/docs/concepts/memory-lifecycle), [Rules](https://mem.nowledge.co/docs/concepts/rules), [ontology](https://mem.nowledge.co/docs/ontology), and the [CLI](https://mem.nowledge.co/docs/cli).
 
-## Crystals
+## Crystals: three independent axes
 
-Treat these as independent axes:
+1. **Synthesis review** — unreviewed, confirmed, or dismissed. Confirm means the synthesis was read and reflects Bo's understanding; dismiss means it missed the mark. Editing a crystal's title or content confirms that crystal; editing a raw record confirms nothing.
+2. **Claim trust** — asserted, explored, proposed, planned, or unverified where the schema supports them. A proposal stays a proposal inside a well-written synthesis.
+3. **Currency** — current knowledge, retained history, or explicit removal, read from lifecycle and topology and changed with the supported lifecycle or revision command. When an archive was mistaken, the supported restore path is used and verified: a content edit does not bring a record back into recall, and a restore the deployment does not offer is reported rather than bypassed.
 
-| Axis | Question |
-|---|---|
-| Synthesis review | Has the owner reviewed the synthesis? |
-| Claim trust | Is each claim asserted, proposed, explored, or otherwise qualified? |
-| Lifecycle and currency | Is this current knowledge, retained history, or an explicit removal? |
+Each axis is decided for its own reason: a confirmed synthesis can still hold a proposal, and `unverified` is a trust status rather than a stale flag.
 
-Read the full synthesis and its `CRYSTALLIZED_FROM` sources.
-Missing provenance in one response is not proof that no source exists.
-Use supported graph or source reads before that conclusion.
+Bo's standing boundary: a bulk crystal change waits for his review of the concrete list — full IDs, claims, source coverage, current successor, and intended disposition — presented per cluster so that one judgment covers several items. For a private preference or an uncertain synthesis, the review status stays as it is until he reads it.
 
-Editing a crystal's title or content automatically confirms its synthesis.
-Include that effect in the proposed change and stay within the authorized review scope.
-Do not confirm every crystal, assert every confirmed claim, or use trust as a stale marker.
-Do not claim to speak for the owner when a private preference remains uncertain.
-Apply any active owner rule for concrete-list review before bulk changes.
+Read the full synthesis and its `CRYSTALLIZED_FROM` sources before judging it; a provenance field missing from one response is a reason to use the graph or source tools. Same topic, same title, or high text similarity makes a candidate, never a successor: two near-identical syntheses are read as two records before either is called a duplicate, and a reviewer's duplicate verdict is checked against both bodies. Salvage comes first: when a snapshot holds a method its successor lacks, the successor gains that section, is approved, and is verified before the snapshot is replaced. A replaced system's memory stays off an unrelated crystal. Raw sources of active crystals belong to the cleanup lane, not to crystal review.
 
-Preserve distinct facets and source records needed by active crystals.
-Same titles or high similarity alone do not establish replacement.
-Do not remove raw sources as an automatic part of crystal review.
+A method that mentions a retired tool as history stays current; the operational snapshot of that tool is what gets archived. Research into a product never bought is `explored`, not `asserted`.
 
-## Lifecycle and routing
+### Reviewing and editing crystals
 
-Archive, deprecate, restore, and forget are separate dispositions.
-Use their supported contracts. Do not manually change visibility to simulate EVOLVES.
+- A review or trust status written by a batch — a mass assert, a confirmation approved by mistake — is not evidence that Bo read the synthesis.
+- Directory listings are bounded pages: `nmem fs ls` returns a default page, truncates without saying so, and continues with `--cursor`. In the August cleanup an archived crystal left the crystal directory while staying readable by ID, so a count is reconciled with by-ID reads. Walk the pages before calling a set complete; a count equal to the page limit is a warning.
+- Read IDs from the returned path or the frontmatter `id:` (which can be quoted). A file name carries a short suffix of the ID, a reason column may mention a different record, and a transcribed ID has pointed at the wrong crystal; a batch with an unresolved ID is not presented.
+- When two review rounds disagree, read every target from both rounds before replacing anything: a successor chosen by one round cannot be a record another round is about to archive. A record whose successor lives outside Mem (a document, a skill) is archived with the reason recorded instead of being linked to an unrelated crystal.
+- Title and content are separate fields. A batch script asserts the expected match count before each write, so a stray match aborts instead of editing the wrong record; after a partial failure, the items marked done are re-read before the rest resumes.
+- A numbered approval is decoded back to its full IDs before execution, and an ambiguous mapping is confirmed again.
+- Edit in the record's own voice and language, keeping domain terms in their original language.
+- Prefer the memory commands for writes: in the August 2026 cleanup an alias path under `/memories/crystals/` rejected them.
+- Bo's privacy boundary is that the AI does not track his partner's health; mentions of the partner in shared decisions stay. Exam-prep material tied to one exam is archived once the exam is passed, with the pass kept in a current-state record.
 
-When routing unique material before an authorized archive:
+## Memory types
 
-1. Read and record the useful content and source attribution.
-2. Verify the destination and its owner.
-3. Confirm that the destination preserves the required claims and dates.
-4. Perform only the authorized lifecycle change.
-5. Read back the destination and source state.
+`nmem memories reclassify-types` previews weakly typed memories and applies only high-confidence, metadata-only fixes with `--apply`; it never rewrites body text. Run it from the CLI, read the preview, and apply once the change is understood, because a full scan touches many records. A valid `procedure` memory is kept like any other (see Saving in `SKILL.md`).
 
-Useful procedure memories remain supported.
-Do not impose a skills-only ownership model on every user.
-Rules hold short standing instructions at an appropriate owner, agent, or Space scope.
-Working Memory holds current focus.
+## Labels, entities, and communities
 
-## Labels, entities, and ontology
+Label normalization finds candidates; the tagged records decide. `health` and `fitness`, or `migration` and `visa`, can mean different things. Zero usage in one listing neither authorizes deletion nor proves a label unused across all resource types and Spaces.
 
-Reuse existing labels. Follow the active owner's label limit and scope rules.
-Progression can inherit labels; inspect the final set.
+Reuse existing labels, at most five under Bo's Rule. Existing names are visible at `nmem fs ls /memories/by-label` or through `list_memory_labels` where exposed (`nmem l` is the Library, not labels, and `nmem labels` has no list command). Label health — vocabulary size, singletons, labels per memory — is read from the Labels section of the API index. A label's ID can carry a `label_` prefix that its name does not, so names are compared after normalization. Progression can inherit labels, so read back the resulting set.
 
-Before a merge or deletion, inspect affected resources and supported previews.
-Similar names can have different meanings.
-Zero use in one response does not prove zero use across resource types or Spaces.
-Apply the exact supported plan rather than a force flag.
-Refresh communities only for an authorized purpose, not as automatic cleanup.
+The merge surfaces differ. A label merge (`nmem labels merge`) previews and applies the exact plan with `--apply <PLAN_ID>`. An entity merge (`nmem entities merge`) shows an impact preview by default and executes with `--force`: it has no plan token, so the reviewed diff is the only guarantee — recheck the exact targets right before, and leave it proposed if the write cannot be constrained to what was approved. A community refresh changes the graph, so it runs for an authorized purpose, with a preview when one is offered.
 
-Ontology drafts are proposals.
-Inspect aliases, affected counts, examples, and actual link definitions.
-A broad type must not become a narrow category because a draft suggests it.
-Prefer a targeted correction to a global retype when it meets the request.
+`nmem memories update <id> -l` and `--labels` take label names. An API label id passed as a name, such as `label_wsu`, creates a second label literally called `label_wsu` (id `label_label_wsu`), and repeating the mistake compounds the prefix; on 2026-09-11 that left 264 polluted labels across 76 records. Resolve ids to names before a batch and read `labels` back after it.
 
-Sources: [Crystals](https://mem.nowledge.co/docs/concepts/crystals),
-[lifecycle](https://mem.nowledge.co/docs/concepts/memory-lifecycle),
-[Rules](https://mem.nowledge.co/docs/concepts/rules),
-[ontology](https://mem.nowledge.co/docs/ontology).
+### Cleaning the label vocabulary
+
+A label is a **domain**: the topic a group of memories belongs to, chosen from a filter list or typed to bring a group back ([docs/memories](https://mem.nowledge.co/docs/memories), Labels). Bo filters the Memories view by one, so the test of a name is whether he would choose it expecting a group. A domain used once is a domain on its first day.
+
+The kinds, in the order cleaned on 2026-11-26: malformed names, orphans (usage 0), plural forms, labels whose only carrier is out of recall, then singletons on active records, which are judged by meaning.
+
+**Judge a singleton by the first step that fits.**
+
+1. **A second spelling of a label the vocabulary has** — another case, plural, punctuation, spelling convention or language, or the domain with a year, version or status word on it (`HSC 2025` for `HSC`, `APA格式` for `apa7`). Test: swapped for the target, the memory says the same thing about itself. Merge.
+2. **Words that happen to be in the memory** — counts, dates, file and code fragments, section and issue references, a cited author, a status marker, the title compressed, the tool the memory came from. Test: he would never choose it from a filter list. Delete.
+3. **Otherwise a topic.** Keep.
+
+The judgement is semantic and belongs to the agent that reads the line. A word-form rule fails both ways: on 2026-11-26 a validator blocked `Assessment2 → assessment-2` and passed `DP-800 → certification`. A helper checks mechanics only (the id is in the unit and not yet judged; the target exists and is used more than once; nothing merges into itself) and appends each verdict to a ledger where the last line for an id wins.
+
+**Look-alike codes.** Two names that differ by a digit or its position can be two subjects. In Spring 2026 the auto-labeller reused `TEAC7161`, the Autumn subject, on thirteen memories of `TEAC7116`, and six of their titles named `TEAC7116`. A title's code that disagrees with its label is that reuse; both codes are checked against the handbook's subject list before any merge, because both were real: TEAC 7116 Researching STEM Education for Future Leadership and TEAC 7161 Educational Psychology for Learning and Teaching. One memory moves between labels through `POST` and `DELETE /memories/{memory_id}/labels/{label_id}` (assign the right one first), which write neither body nor review status, so a crystal is relabelled the same way.
+
+**Delegation.** One protocol file is the brief: the three steps with their tests, the line format, the submit command, the done test. A dispatch carries what the protocol cannot know — the unit, its files, the count. Files of 25 lines keep each submission small. The reply lists the merges with their targets and up to ten unsure labels, which is where the reviewer reads first; every merge and delete is read once more before anything is applied. Nineteen units ran this way with every line accepted.
+
+**Application**, one verdict at a time with a read-back, merges first:
+
+- `nmem labels delete <id>` removes the label and takes it off its memories; they stay (`memories_preserved: true`). The preview's `affected.total` is the number of carriers: 1 for a singleton, 0 for an orphan. A delete verdict leaves the memory's own label set untouched.
+- `nmem labels merge <id> --into <target id>`: `affected_ids.memories` names the carriers moved and `duplicate_assignments` those already on the target; the target's usage grows by the difference.
+- Read back through `GET /labels/{id}` (404 once the label is gone) and the memory's `labels:` line. An id can hold spaces and non-ASCII characters, so the path is percent-encoded.
+- A rename (`PUT /labels/{id}`) returns 409 when another label has the same canonical form; that label is the merge target.
+- Over a flaky connection an error response carries no body, and a reader that turns a missing body into an empty list reports labels that are not there. A body without frontmatter is unreadable: read the set again.
+- Done when every carrier's live set equals the set backed up before the pass, minus the deletes, plus the merge targets — computed from every verdict, because one memory carries labels judged in several units.
+
+A label is kept because it is a domain. A delete that would take a memory's last label is held for Bo, or the memory is first put on the domain it already has (`nmem`, `storage`), as a title fragment that contains a domain is merged onto it.
+
+The pass ends where the remaining singletons are one-off domains. A lower singleton share means folding specific domains into broader ones, trading specificity for a shorter filter list; Bo chooses that on examples.
+
+### Markers
+
+A **marker** is a label that would fit a memory on any topic: it says where the thing stands (`pending-decisions`, `verified`, `blocked`, `superseded`), which version it is (`v4-3`, `0-4-167`), who said it (`bo-specified`, `user-confirmed`), or what kind of record it is (`fact`, `context`, `observation`, `insight`, `lesson`). Bo's rule, settled on 2026-11-26: a marker is removed and the memory stays, on the labels it already carries. A label is kept because it is a domain, never because removing it would leave a memory thin.
+
+- **A word pattern finds candidates and nothing more.** The same word sits in markers and in domains: `fact` is a record kind, `fact-check` a domain; `lesson` a record kind, `lesson-learned` and `lesson-plan` domains; `rule` a record kind, `hard-rule` and `reminder-rule` domains. Of 323 labels nine patterns picked, 170 were domains on their face, and of the 153 judged, 92 were kept.
+- **The test is scope.** Could the label sit on a memory of another topic without sounding wrong? Then it is a marker. `exam-status` and `visa-status` stay because each is scoped to one subject; `status` goes. The record's type already lives in `unit_type`; a label repeats it.
+- **Read the titles, not the name.** `billion-context-proxy` names a tool; its one memory is about three blockers to enabling Code Mode, so the name was a detail of the content.
+- **The unit of the bare check is the memory, not the label.** A first run held `fact` whole because 2 of its 71 carriers would be left bare. Those memories were given their domain first (`cua-spaces`, `wsu-studyflow` + `sync-recovery`), and the label was then removed for all 71.
+- **A rename can create a twin.** An English label and its Chinese counterpart can both sit on one memory (label reuse). Renaming the Chinese one to the English name leaves two label ids with one name, and a later delete by id removes only one: `billion-context-proxy` survived its own removal that way. After any rename pass, group the vocabulary by name and read back a removal by name, not by id.
+- **A paged read that stops early reads as a smaller store.** A vocabulary read that times out after two pages returned 1,000 labels and made a removed label look present. Page with a visible count per page, and compare the total with `/labels/health`.
+- Markers travel together: a memory carrying only markers usually carries two or three (`context` with `fact`, `context` with `insight`).
+
+One pass finds what its patterns name. After it, read the labels of a memory that had only markers: they show the next marker family (`blocker`, `open-items`, `insight`) better than a pattern does.
+
+### Coarse before fine
+
+After the markers went, a second storey showed: under every well-used label sat small ones named parent-plus-a-word, most on one or two memories (`hermes-desktop` beside `hermes` on 194). Bo's word for it: some labels are too fine ("Hermes 没必要和 hermes desktop 分开"). 1,656 such pairs in a vocabulary of 5,036; it is where the singletons come from.
+
+A small label that **only narrows** the larger one is merged into it: a platform, a variant, a part, a routine step, a state (`hermes-desktop`, `skill-directory`, `firmware-update`, `wsu-schedule`). A small label that **names an activity or a concept Bo would filter by** stays (`teaching-placement`, `email-classification`, `cron-failure`, `review-principle`). The first protocol I wrote had this backwards — it said a broad and a narrow label stay apart and gave `hermes`/`hermes-desktop` as the example — and a delegate following it judged 45 of 60 pairs apart. The rule is Bo's to set; a protocol is where his call is written, not where the agent's caution goes.
+
+- **A name ending in a method word is a concept.** `-strategy`, `-design`, `-principle`, `-policy`, `-methodology`, `-governance`, `-review`, `-testing`, `-analysis`, `-optimization`: `research-strategy` and `review-principle` are subjects. This one rule turned 289 merges back; the family read turned 69 more. A delegate that reads only the shape merges by shape: `skill-directory` and `skill-governance` look alike, and one is a part and one an activity.
+- **Read each family against its titles.** Print the parent with every child it would absorb and the titles of each (`skill` with 18, `assessment` with 17, `evidence` with 15). A family read in one view shows `assessment-as-learning` and `evidence-hierarchy` for the concepts they are; one line at a time does not.
+- **Assignments that came by propagation list no titles.** A label whose only carrier is the older side of a version chain has no files under `/memories/by-label`; a unit built from the directory hands the delegate a name with nothing to read. Read those titles through the merge preview before the unit is built, or the verdict is a guess from the name: 109 merges were judged blind, and 40 of them were concepts.
+- **Mislabelled is a third verdict.** Some small labels sit on memories that are not about their name: `teaching-agency` on which agencies to apply to, `memory-leak` on a Python `functools.cache` leak, `australia-sydney` on the `Australia/Sydney` timezone of heartbeat rules. The vocabulary is not at fault, so the label stays out of the merge pass and the memories are relabelled where they are judged (the five-label pass). A label whose *name* misleads (`australia-sydney`, a place name for a timezone) is merged away, since every memory under it is a memory of the parent.
+- **Two ledgers, one plan.** A label can be merged by the synonym pass and be a narrow child in the same run (`hermes-desktop`, `doreen-skill`); the plan deduplicates by the source label, and a label that wins one pair and loses another is merged first so the last winner stands (`doreen` → `doreen-liang`). A plan that counts 872 merges where the ledgers hold 467 is reading its own superseded lines.
+
+### Five labels per memory
+
+With the vocabulary coarse, the other half of Bo's Rule is how many labels one memory carries: 643 of 3,331 active memories carried six or more (p90 = 8, max 22). For each, choose the five that stay. You judge per memory; a script applies it.
+
+- **A label says what the memory is about, not what it mentions.** Read the title and the body, name the subject in a few words, keep the labels that say it; then the setting (a course, a tool, a project); then cut what the memory mentions on the way — a library linked, a tool used, an example given. On the 22-label registry memory, `zotero`, `maa` and `llm-wiki` went and four stayed. Up to five, not down to a word: a memory with three real domains keeps three.
+- **A course code is kept and does not count against the five.** Bo finds a course's marks and work by its code, so a GPA ledger or a session's results keeps every code it carries. The first run counted codes like any label and dropped 19 of them on 6 memories before Bo stopped it: "teac7116 这种课号标签应该保留吧". A rule's exceptions are part of the rule; write them into the protocol and the validator before the run, not after.
+- **No label is cut by name.** After the pass, read which labels were dropped and which kept: `teaching` 39 dropped / 20 kept, `wsu` 22 / 43. A label dropped almost everywhere but kept where it is the subject is a per-memory judgement; one dropped every time is a candidate for the vocabulary's own review (`glm`, 7 of 7, on routing memories where it is one model among several).
+- **A delegate can only choose among the labels a memory carries.** When it writes `needs: <label>`, the memory lacks the label that says what it is; add it by hand at apply time, or swap it for the stand-in it named (`sepia` for `humanizer` on the memory about sepia replacing humanizer). A needed label that does not exist is not coined on the spot: the Rule asks for existing labels, and a label one memory needs is a singleton by construction.
+- **The pass empties labels.** 250 of the 257 it emptied had been on one memory only — a singleton that was also that memory's sixth label. They go as orphans, with the vocabulary backed up first.
+- **A title with no body is not a labelling problem.** Label it on the title, and judge it in its own pass (next section); a label pass does not decide what a record is worth.
+
+### A title with no body
+
+A distiller wrote titles without bodies between March and September 2026; 324 of 3,331 active memories carry one (counted 2026-11-27), none written since October. The title is a claim to check, and the source decides.
+
+- **Two rounds, one outcome per record.** Wave-1 (2026-11-25) judged 219: DELETE 92, ARCHIVE 47, KEEP 47, REWRITE 31 (26 written then, 5 left for Bo's words), HOLD 2. Round 2 (2026-11-27/28) took the other 277: REWRITE 40 into the same id, ARCHIVE 219, KEEP 18. Six units on one provider, 43–45 records each, about 50 minutes a unit; the pilot unit's first ten verdicts were read before the rest went out.
+- **Count them across the whole store.** A count taken inside one pass's sample is that sample's count: the five-label units held 81 such records and were reported as if they were all of them. Page `GET /memories` to the end, compare the number seen with `stats.memories`, and count there. REST and KFS agree on an empty body (the document is frontmatter and a heading), so the body was never written, not lost.
+- **Join the earlier tracks before choosing targets.** Wave-1 had judged 47 as complete titles (kept) and left 5 for Bo's own words; only the unjudged 272 were this round's work.
+- **Rewrite the record in place; leave "Distill again" alone.** The app's button starts a new run on the whole conversation, and the read-only `POST /memories/distill/batch-plan` skips a covered thread unless forced; a forced run re-extracts every memory the thread already holds. A record rewritten into its own id keeps its links, and a body that fails to read back is one record to inspect.
+- **A thread record can read `message_count: 0` and still hold messages.** Extension-captured records name their thread in `metadata.canonicalThreadId` rather than `source_thread`; read the thread before calling its source lost (seven were recovered that way).
+- **Judge with a protocol, apply with a script.** `title-only-2/PROTOCOL.md` gives three outcomes (REWRITE, KEEP, ARCHIVE with a basis). The ledger accepts a draft only with a quote found in the cached thread, and a DUPLICATE or SKILL only with a quote found in its carrier. Cache every source thread first (`GET /threads/{id}?limit=1000`; one request costs about 27 seconds on an 11,000-message thread whatever the page size), so delegates search offline. Apply REWRITE before ARCHIVE, since a duplicate may name a headline that is being rewritten.
+- **Without a source, judge the title alone.** Keep a personal fact, a preference, or a complete one-line claim; archive the rest with the basis that says why, and quote the fuller memory when one already holds the point.
+- **Read the record a delegate hands back for Bo.** A health headline whose source does not settle its claim was kept as `NEEDS_BO`; read in full, its point was held by the later physio assessments, so it became ARCHIVE DUPLICATE of one of them. A keep is the careful default, and it is still a verdict to read.
+- **A kept record stays a headline on purpose.** After both rounds 63 active records have a title and no body, each one a complete one-line claim or a personal fact whose source is gone; the count is expected, not a residue to chase.
+- **Read a rewritten record's siblings before closing.** A headline kept in an earlier round as a complete title becomes a duplicate once the same thread's record carries the body: the units named two (`19ed9962` beside `f2fe7ab7`, `7df589f6` beside `cf5bb1a4`), and both went as duplicates. A label the archived headline alone carried moves onto the record that stays.
+
+### An over-full thread
+
+Low quality in a store of well-written records is concentration: one conversation that left dozens of memories because distillation ran at every sync. Measured on 2026-11-28, 24 of 642 source threads held 644 of 3,112 active memories (21%); the top 1% of threads held 11% of thread-linked records. Length, Mem's review queue and trust warnings showed nothing.
+
+- **Measure concentration before anything else.** Count active memories per `source_thread_id`; a thread at 15 or more is a unit. Page the whole store for the count, as for empty bodies. Check first that the source has stopped: here the over-full threads produced 204 records in November and 0 after `autoThreadAnalysis` was switched off, so it was a stock to clear once.
+- **One unit is one thread, and its first step is to name the thread's one to three takeaways.** `threads/PROTOCOL.md`: what would a later session on a different task still need? Then every record is matched to a takeaway (KEEP, or REWRITE the one whose title says the point) or named for what it is: the state of one run, a round's progress, a project's own convention, a one-off instruction (ARCHIVE TRANSIENT), a fact another record holds (ARCHIVE DUPLICATE with a quote), a rule a live skill states (ARCHIVE SKILL with a quote from the skill file). Records an earlier round kept as headlines are listed in the unit and are not judged.
+- **A thread's kind decides what it can leave.** A test matrix keeps its architecture decision, its verification rule and its open gaps (68 → 12). An evaluation thread keeps the decisions and the discipline, not the rounds (37 → 11). One assignment's drafting thread keeps its transferable writing rules and nothing of the draft. A maintenance job keeps dated outcomes and standing preferences (27 → 6). Copies of a file a runtime reads keep the one cross-tool preference, or nothing (18 → 1).
+- **A guidance Rule's evidence is a protected class, but only while the Rule could become active.** A delegate cannot see Rules, so it reads a Rule's evidence as "already in the project file" and archives it. Before dispatching, read `/settings/rules` and list every evidence memory inside the targets (`threads/rule-evidence.json`); the validator rejects TRANSIENT on one and names the Rule. Read each hit yourself: the record stays when the Rule would otherwise have no active record to read, and goes as a duplicate when an active record holds the Rule's point — a reviewed release is a file naming that record (`rule-evidence-released.json`), not a switch turned off. On this pass 40 targets were Rule evidence; 6 came back to KEEP, 6 were released. Then read the Rules themselves: 113 of Bo's 114 are `learned_candidate` drafts (Mem proposes a Rule from two or three memories' common point), and 107 of the 111 drafts were not Rules — one deliverable, one run, a retired tool, a technical fact, a line a skill already holds (`rules/reviewer-classes.json`). A draft is not in the Context Bundle, so Bo chose to leave the drafts; protecting the evidence of a draft that will never be active protects nothing, and one of the six keeps was reversed the same day when the file on disk turned out to say the opposite.
+- **A protected word is a starting point, not a verdict.** "健康" in "引用链整体健康" is not Bo's health. The validator rejects; the reviewer reads and releases that one record by id (`protected-released.json`). Make the cross-unit check use the validator's own test, or it reports hits the validator never made.
+- **A record cited by a historical note may still be archived.** An event memory that says "X was left alone at the time" keeps its meaning when X is archived, since an archived record stays readable by id. Read each citation before applying; a record that calls the target *current* is a stale pointer of its own, to fix in a later pass.
+- **Read what a delegate keeps, not only what it archives.** Two keeps in this pass were wrong in opposite directions: a per-day snapshot archived with the store's only copy of a still-current trap on its last line (rewritten to that line), and a one-off audit kept because a protected word stopped the archive. The reason field tells you which: "kept solely because the validator" and "flag if you want" are both requests for a reader.
+- **Read every delegate's closing report before applying its unit, and read what it flagged.** A report names the archives it was least sure of, and one of them was a compaction carry-over of a dozen constraints whose reason listed carriers for the four that have one and said nothing of the three that have none. Read the archived record's body from its KFS document, then decide: restore is not available (no unarchive route; `PATCH` changes an archived record's text but not its state), so standing rules without a carrier go into a new active record and the archived one is returned to its original text. A reason that names a carrier for *some* of a mixed record's parts is not a reason about the rest.
+- **Before saving a rule, ask what enforces it.** A constraint that a harness enforces through a setting is not a rule: "no attribution line in commits" is Claude Code's `attribution` object in `~/.claude/settings.json` (`{"commit": "", "pr": ""}`), which Bo had set on 2026-11-26 — the three `teaching-skills` commits of 11-24 that carry `Co-Authored-By: Claude Opus 5.5` were made before it. Bo ruled that it belongs to the harness, not to memory, the day a restored record named it as his constraint. A memory may hold a pointer ("commit attribution is a harness setting, here is where it lives"), never the setting's value as a rule; the file on disk is the source of truth, the same test as for HEARTBEAT.md. Check the tool's documented settings and the machine's own config before recording a constraint as a preference.
+- **An agent's conduct file outranks a memory about that agent.** "Alma reports a finished task without being asked" was a memory, the evidence of a draft Rule, and a reviewer keep; then the files Alma actually reads were opened: `~/.config/alma/HEARTBEAT.md` now says stay silent when there is nothing to do, and `SOUL.md` has no reporting clause. Bo: "以现在的 SOUL 和 HEARTBEAT 为准" — memory and Rule archived. Before keeping or promoting a constraint about one agent, read the file that agent loads on every run (`SOUL.md`, `HEARTBEAT.md`, `AGENTS.md`); when the two disagree the file wins and the memory is a stale mirror. A Rule scoped to one agent also needs that agent to have a profile: `/settings/agent-profiles` was empty here, every tool lands on the derived `default`, so an agent-scoped Rule could not have reached Alma alone.
+
+## Rules
+
+A Rule is a short standing behavior instruction across many tasks, at the narrowest scope where it is true: Everyone, one AI Identity, or one Space ([Rules](https://mem.nowledge.co/docs/concepts/rules)). A release rule can be conditional on release work. A suggested Rule is read for its actual behavior, scope, redundancy, and approval state before it is accepted, and a draft that carries a real fact is saved as a Memory first.
+
+### Learned candidates
+
+`autoGuidanceSuggestions` (7-day cadence) proposes a Rule from the common point of two or three memories, as `learned_candidate` drafts with a confidence. A draft is not in the Context Bundle, so it changes nothing until made active — and it should not be kept for that reason either.
+
+- **Read the Rule, then its evidence, then the file that enforces it.** On 2026-11-28 Bo's table held 114 Rules: 1 he had written, 113 learned. Read one by one, 107 were not Rules: one deliverable or one run (25), a retired tool or a setup since changed (31), a technical fact or a debugging order (37), a line a skill or a file on disk already holds (14). The confidence did not sort them: the two most confident (0.92, 0.88) described one assignment. Three memories from one thread about one deliverable are one fact seen three times, not a standing rule.
+- **Delete; do not archive.** Bo: "低质量的 rule 该删除就删除，不要光 archive". An archived Rule is a stale mirror a later pass reads again. Save every Rule's full text first (`rules/deleted-2026-11-28.json`), delete one as a probe and read back that the evidence memories are untouched, then delete the rest and page the table to confirm the count. The evidence memories are not the Rule's to remove: they were judged in their own pass.
+- **Check whether a deleted candidate is learned again.** Nothing in the docs says. Note the date, compare `/settings/rules` with the deleted ids after the next cadence, and switch `autoGuidanceSuggestions` off if they return.
+- **Before protecting a Rule's evidence, check the Rule can become active.** The evidence class is protected for a Rule that could be promoted; a draft that will be deleted protects nothing.
+
+## Ontology
+
+The vocabulary is a claim about what the entities in the graph are. Judge every change against live counts and examples (`nmem --json ontology show`, whose effective view sits under `.effective`, and `nmem ontology proposals`) and the [ontology page](https://mem.nowledge.co/docs/ontology). `apply --scope` is `global` by default and a single Space with `--scope space`. An agent suggests; Bo changes the vocabulary: `ontology apply`, `accept`, `dismiss`, a submitted proposal, and `ontology curator` (which queues a run) are all writes. `ontology draft` writes at once with `--apply`; it runs without that flag, the draft is saved and reviewed, and the review is what `apply --file` receives.
+
+- **Drafts and curator proposals are proposals.** Read each with its entity counts and examples. Create a standalone type for a narrower domain. Keep the broad source type intact; a whole-type retype is not a selective claim. Review curator suggestions against live examples and counts just as you would a draft: one safe proposal does not make the next one safe.
+- **A standalone type comes with a claim plan.** Name the entities it will hold before it is declared; in August 2026 five standalone types ended with none.
+- **An alias moves a whole source type, and one source type feeds one target.** Alias a generic type to a domain type only when its entities belong there almost without exception; otherwise declare the domain type without aliases and move entities explicitly. A true synonym (an abbreviation) may merge; a domain specialization is its own type.
+- **Generic types may stay.** Before applying, every large entity category has either a declared type or a deliberate decision to stay generic, with "large" read from the live counts and samples.
+- **Read the payload.** A link type described in prose is checked in the actual payload for its domain and range definitions.
+- **Retype is by type, not by picked entity.** `nmem ontology retype --from X --to Y` moves every entity of the stored type and reports the same-named entities it skips. It has no plan token, so it is applied immediately after the reviewed preview with nothing in between.
+
+A curator run takes minutes. When Bo has authorized one, queue it and read `nmem ontology proposals` later instead of waiting in the foreground.
+
+Once a vocabulary exists, its `ontology.yaml` (`nmem fs cat /ontology/ontology.yaml`) and the applied JSON are kept in the skills repository as the copy of record. Compare the store's revision (`nmem --json ontology show`, `.store.revision`) with that copy after every server upgrade, restore, or migration: the August vocabulary was lost that way and went unnoticed for two months.
+
+The August 2026 ontology drafts and applied revisions are in the archived incident records named in `SKILL.md`.

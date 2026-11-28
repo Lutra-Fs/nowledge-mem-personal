@@ -1,0 +1,23 @@
+# Personal deltas
+
+Each row is a change this repository makes on top of the locked upstream packages.
+Every upstream update answers one question for every row: did upstream solve the problem
+natively? When it did, retire or shrink the delta in the same update and record the checked
+upstream commit below. When upstream moved further away, record that too.
+
+| # | Problem | Where | Upstream status | Retire when upstream | Re-sync from |
+|---|---|---|---|---|---|
+| 1 | The cloud package connects to a self-hosted workspace through a registered App that must stay private | `scripts/build.py` `adapt_cloud` (`.app.json`, connection wording), `scripts/prepare_cloud_update.py` | Not solved at `db54a8a`: `.app.json` still holds the production Cloud App, and the README says a per-user endpoint cannot be embedded in a fixed package | A package can reference a self-hosted App without the official binding | — |
+| 2 | The cloud package does not capture or synchronize conversations on its own | `adapt_cloud` (`longDescription`, `EXPLICIT_SYNC_SECTION`), `tests/test_build.py` | Moved away at `db54a8a`: per-reply automatic sync is the default and has no switch | Explicit sync is the default, or a documented opt-in exists | — |
+| 3 | Both packages carry the portable `nmem-maintenance` skill | `overlay/common/skills/nmem-maintenance`, `copy_overlay` | Upstream ships no maintenance skill at `db54a8a` | Upstream ships one that covers the pass types and the boundary table | `~/.agents/skills/nmem-maintenance` |
+| 4 | The packages keep their own identity and coexist with the community plugin | `personal.json`, `adapt_local` (installer names, example config), `validate.py` | Hardened the other way at `db54a8a`: setup requires a `nowledge-mem@` name prefix | Setup derives the source from `PLUGIN_ROOT` or accepts any marketplace name | — |
+| 5 | Publisher fixtures are not runtime assets | `adapt_local`, `adapt_cloud` | Still shipped at `db54a8a` | Upstream stops shipping `tests/`, `SUBMISSION.md`, and the cloud `scripts/` | — |
+| 6 | Public output stays unbound and free of private data | `validate.py`, `check_public.py` | Repository rule, not an upstream matter | — | — |
+
+An overlay copy follows its source. Re-sync it when the source changed. The only edit a copy
+may carry is the generalization of a personal incident note, which this repository does not track.
+
+## Checked
+
+- 2026-11-28, `db54a8a` (codex plugin 0.1.58, openai plugin 0.1.1): no delta retired. Delta 3
+  re-synced from the 2026-11-24 refactor of the shared skill; one incident sentence generalized.
