@@ -1,6 +1,6 @@
 ---
 name: nowledge-mem
-description: Use a connected Nowledge Mem workspace for cross-tool context, memory search, scoped knowledge writes, thread lookup, and Library retrieval in ChatGPT or Codex.
+description: Use a connected Nowledge Mem workspace for cross-tool context, memory search, scoped knowledge writes, thread lookup, original Thread sync, and artifact retrieval in ChatGPT or Codex.
 ---
 
 # Nowledge Mem
@@ -18,7 +18,7 @@ This personal package uses the App reference supplied at build time. The public 
 1. Start with `read_context_bundle` when broad current context is useful.
 2. Use `memory_search` for focused recall and `get_memory_by_id` for exact follow-up.
 3. Use `thread_search` and thread message tools only when exact prior conversation evidence matters.
-4. Use Library tools for source-backed material.
+4. Use artifact tools for saved documents: `artifact_read` (older Mem: `read_source_content`) to read one artifact, and `artifact_add` (older Mem: `library_add`) to save one. An artifact ID is the `source_id` field.
 5. Before `memory_add` or `memory_update`, make the intended Space and durable claim clear. Use the permissions and scopes of the actual connection. Request any required write permission through the host.
 
 Respect the tools actually exposed by the connected server. Do not claim access to hidden administrative, identity, scheduler, deletion, or review/governance tools.
@@ -26,8 +26,13 @@ Respect the tools actually exposed by the connected server. Do not claim access 
 ## Boundaries
 
 - Remote MCP lets ChatGPT or Codex call Mem. It does not let Mem read the host's private transcript.
-- Use the browser extension or an official export for ChatGPT conversation capture. Use the dedicated local Codex connector for Codex lifecycle hooks and transcript capture.
+- Use the browser extension or an official export for complete ChatGPT conversation capture. Use the dedicated local Codex connector for Codex lifecycle hooks and transcript capture.
 - A client name and `source_app` are provenance, not an AI Identity or Space selector.
 - Never create a new Space merely to make a connection succeed.
 
 When a task materially depends on remembered context, cite or summarize the retrieved evidence honestly. Do not describe a retrieval as proof that the memory helped unless the user or downstream work confirms it.
+
+## Per-reply conversation synchronization
+
+This package does not capture transcripts. Do not synchronize the conversation automatically or after each reply. Only when the user explicitly asks to save or synchronize this conversation, read https://mem.nowledge.co/SKILL.md and perform that one sync, including the reply's original content in the same Thread. Follow the shared full-snapshot, identity, Space and receipt rules. Sync-only status does not trigger another sync. Do not create or change schedules.
+

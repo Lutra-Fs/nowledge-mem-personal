@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/nowledge-co/community.git",
   "ref": "main",
-  "commit": "4d07c9462b329aae654246699b8183df8d8e2a50",
+  "commit": "db54a8a56ce835c9c77e95a7fca4ee9ad3f601f1",
   "packages": {
     "local": {
       "path": "nowledge-mem-codex-plugin",
-      "version": "0.1.38"
+      "version": "0.1.58"
     },
     "cloud": {
       "path": "nowledge-mem-openai-plugin",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   },
   "tracked_paths": [

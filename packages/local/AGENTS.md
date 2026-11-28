@@ -4,13 +4,27 @@ You have access to the user's knowledge through the installed plugin skills, the
 
 If this session exposes Nowledge Mem MCP tools, prefer them for retrieval and memory writes. Use the plugin skills and direct `nmem` commands for Codex-specific guidance, status checks, real transcript save, and CLI fallback.
 
+## Bridge communication
+
+For an explicit request to message another agent, receive a handoff, join a
+collaboration or check its replies, use the `bridge` skill. Inspect installed
+capabilities and the approved connection; receiving a handoff means reading and
+replying to its sender, not delegating again. A shared Agent mailbox does not
+identify or wake a particular native session.
+For a request aimed at this or another particular running session, use the
+skill's native-session path. Preparing your own receiving entry does not require
+knowing the peer; the integration manages returned addresses and original
+operation bookkeeping.
+
 ## Operating Model
 
 This Codex package is hybrid-aware and hook-assisted.
 
 - Best modern setup: Codex plugin with bundled Nowledge Mem MCP.
+- Bridge arrival hints: after explicit Bridge setup with a compatible CLI, trusted hooks read the approved session's local cache without a mailbox request or an environment switch. Prompt/tool/Stop share one reminder per binding and change token; recursive Stop ends normally. Inspect identity mail with the suggested Bridge command and retain each message's original Space for replies. A hint does not receive or acknowledge mail. SessionEnd releases the local subscription even after arrival hints are disabled.
 - Automatic capture: the Codex Stop hook queues the real transcript after each turn. The Nowledge Mem Auto-Sync switch controls this lifecycle capture; explicit manual saves remain available while it is off.
-- Enable `hooks = true`, then run `scripts/install_hooks.py` once after installing or updating the plugin. Current Codex loads hooks from enabled plugins automatically; the setup script adds the old `plugin_hooks` gate only when the host still requires it. After restart, trust the Nowledge Mem hooks when Codex asks. The setup also keeps the host-level Stop fallback for builds that still need `~/.codex/hooks.json`.
+- Optional identity/profile maintenance: with explicit `NMEM_AGENT_CONTEXT` and `NMEM_AGENT_PROFILE_MAINTENANCE=1`, Stop saves a bounded pending reference and ends normally. Each eligible start may remind you again. Confirm a meaningful update, or separately confirm create-only enrollment, in an ordinary turn using the pending helper; see [pending maintenance](docs/pending-maintenance.md). Reuse the original operation after an uncertain result. A reminder and the maintenance flag alone authorize no identity creation.
+- Enable `hooks = true`, then run `scripts/install_hooks.py` once after installing or updating the plugin. Current Codex loads hooks from enabled plugins automatically; setup removes our old host-level Stop registrations and keeps fallback runtime files. Older hosts retain the legacy `plugin_hooks` gate and host-level Stop fallback. Setup enables hook state only for configured, enabled Nowledge plugin sources. After restart, review and trust the installed source in `/hooks`; changed plugin contents can pause capture until reviewed again. Setup does not approve hooks.
 - Reliable bootstrap: the SessionStart hook injects Context Bundle when available, with Working Memory as fallback. Read it manually only when startup injection was unavailable or the user asks to refresh it.
 - Isolated subagent bootstrap: the SubagentStart hook uses the exact `NMEM_SUBAGENT_CONTEXT_TYPES` role allowlist. Selected roles receive a bounded Context Bundle; `explorer` is a no-op by default; other roles receive retrieval routing only. Treat injected context as a starting point, verify continuation or prior-decision work with one targeted search, and do not distill speculative intermediate findings.
 - Stronger retrieval and memory updates: use Nowledge Mem MCP tools when available.
@@ -22,9 +36,21 @@ Codex local Memory and Nowledge Mem are complementary, not interchangeable. Code
 
 ## Startup Context
 
-At session start, load the user's current context.
+At session start, load the user's current context when the identity and scope
+are verified. If identity/profile work is pending, or its local state is
+unavailable, keep the pending hint and inspect the original item first. Do not
+call create-capable Context Bundle or `nmem context` as a fallback before the
+required ordinary-turn confirmation: that bootstrap can implicitly ensure a
+missing ambient identity. Use only approved named-context reads and read-only
+Working Memory in an independently verified exact Space; do not guess Default
+when the Space is unresolved. Follow [pending maintenance](docs/pending-maintenance.md)
+for explicit choice and recovery. This exception preserves ordinary first-use
+communication and the usual bootstrap after verified selection.
 
-Prefer the Nowledge Mem MCP `read_context_bundle` tool when identity, agent lane, space scope, or Rules could matter. It includes owner identity, resolved AI Identity, active scope, active rules, Working Memory, and KFS paths.
+Outside that pending/unavailable exception, prefer the Nowledge Mem MCP
+`read_context_bundle` tool when identity, agent lane, space scope, or Rules could
+matter. It includes owner identity, resolved AI Identity, active scope, active
+rules, Working Memory, and KFS paths.
 
 Otherwise use:
 
@@ -60,7 +86,7 @@ Prefer Nowledge Mem MCP retrieval tools when they are available in this session:
 
 - `memory_search` for durable knowledge
 - `thread_search` for prior conversation lookup
-- `thread_fetch_messages` for progressive thread inspection
+- `thread_fetch_messages` for one targeted, bounded thread read
 
 Otherwise use:
 
@@ -81,7 +107,7 @@ for Progressive requests.
 
 ## Knowledge Tree
 
-When the task needs to browse across memories, threads, wiki pages, working memory, activities, sources, and artifacts as one shape, use the Knowledge Filesystem:
+When the task needs to browse across memories, threads, wiki pages, working memory, activities, and artifacts (saved documents, under `/sources/`) as one shape, use the Knowledge Filesystem:
 
 Prefer the MCP `mem_fs` tool when it is available. It accepts shell-shaped commands such as:
 
@@ -113,6 +139,8 @@ For past conversations specifically:
 nmem --json t search "query" --limit 5
 nmem --json t show <thread_id> --limit 8 --offset 0 --content-limit 1200
 ```
+
+For saved documents (files, web pages, notes in Artifacts), use `artifact_search` (older Mem: `query_sources`; if neither is listed, the CLI search below), then `artifact_read` (older Mem: `read_source_content`). Save a file or long content with `artifact_add` (older Mem: `library_add`). The CLI fallback is `nmem --json artifacts search "query"` and `nmem --json artifacts read <id>`; older `nmem` releases use `nmem library` for the same commands, and that name still works.
 
 ## Skills
 
@@ -171,3 +199,9 @@ nmem config mcp show --host codex
 
 Paste that into `~/.codex/config.toml`. Direct MCP clients do not read `~/.nowledge-mem/config.json` automatically.
 If `codex mcp list` shows `Not logged in`, update `nmem`, make sure the desktop app or `nmem config client ...` has written the right URL/API key, then rerun `scripts/install_hooks.py` or paste the generated block manually. Do not use `codex mcp login nowledge-mem`; that command is for OAuth MCP servers.
+
+### Bounded thread reads
+
+Search memories or threads first, then choose the specific conversation and message range needed. Call `thread_fetch_messages`, a host thread-fetch tool, or `nmem --json t show` at most once per question, using a small message limit (for example 8) and a content limit of 1200 where supported. A known target range may use a nonzero offset once.
+
+Never loop over offsets to reconstruct a conversation. Do not raise `--content-limit` to compensate for a slow or incomplete read. Small output limits do not guarantee cheap server-side work on every deployed backend. If a read is slow, incomplete, fails or times out, stop, report the evidence gap, and refine the search rather than retrying pages. A later explicit user request for another range is a new bounded read; a routine “continue” is not permission to drain the thread.

@@ -19,7 +19,7 @@
     ],
     "developerName": "Nowledge Labs",
     "displayName": "Nowledge Mem Cloud",
-    "longDescription": "Use a scoped Nowledge Mem Cloud connection to recall decisions, search threads and Library context, and save durable knowledge. Remote MCP does not import ChatGPT or Codex transcripts.",
+    "longDescription": "Use a scoped Nowledge Mem Cloud connection to recall decisions, search threads and artifacts, and save durable knowledge. Remote MCP does not import ChatGPT or Codex transcripts.",
     "shortDescription": "Memory that follows you across AI tools",
     "websiteURL": "https://mem.nowledge.co"
   },
@@ -34,5 +34,5 @@
   "name": "nowledge-mem-cloud",
   "repository": "https://github.com/nowledge-co/community/tree/main/nowledge-mem-openai-plugin",
   "skills": "./skills/",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
