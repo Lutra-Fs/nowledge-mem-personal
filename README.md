@@ -70,9 +70,13 @@ Test the owner, agent, Space, and exact-ID memory reads in each target client.
 Test Chat and Work separately. Check mobile availability before relying on it.
 MCP does not automatically capture full ChatGPT transcripts.
 
-## Install the local package
+## Install the local package (fallback)
 
-The public marketplace exposes the local package only.
+The public marketplace exposes the local package only. Install it on a Codex host that has no
+ChatGPT account. On a host signed in to the account that owns the private cloud plugin, do not
+install it: the cloud package already carries the hooks and the CLI skills, and Codex receives
+them by syncing that plugin as a remote bundle. Two installed copies run every hook twice.
+See [PERSONAL-DELTAS.md](PERSONAL-DELTAS.md#distribution-routes).
 
 ```bash
 codex plugin marketplace add Lutra-Fs/nowledge-mem-personal --ref main
@@ -84,7 +88,7 @@ The MCP server key remains `nowledge-mem`.
 Verify the Context Bundle through the new plugin before enabling hooks.
 Enable one local Nowledge hook set. Review and trust its definitions.
 Each computer needs its own local installation, connection configuration, and supported runtime.
-The cloud template does not deploy local scripts.
+ChatGPT itself never runs the carried hooks; it has no CLI, and the CLI skills say so in their descriptions.
 
 ## Review memory evolution
 

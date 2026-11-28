@@ -118,6 +118,39 @@ EXPLICIT_SYNC_SECTION = """## Per-reply conversation synchronization
 
 This package does not capture transcripts. Do not synchronize the conversation automatically or after each reply. Only when the user explicitly asks to save or synchronize this conversation, read https://mem.nowledge.co/SKILL.md and perform that one sync, including the reply's original content in the same Thread. Follow the shared full-snapshot, identity, Space and receipt rules. Sync-only status does not trigger another sync. Do not create or change schedules."""
 
+# Skills carried from the local package into the cloud package. ChatGPT has no
+# `nmem` CLI, so each description says which host can run it. Codex reads the
+# same package through its remote-plugin sync and has the CLI.
+CODEX_ONLY_PREFIX = "[Codex only; needs the nmem CLI] "
+CODEX_ONLY_SKILLS = {
+    "distill-memory", "explore-graph", "search-memory", "status", "working-memory",
+}
+CARRIED_SKILLS = CODEX_ONLY_SKILLS | {"bridge", "save-thread"}
+
+
+def carry_local_to_cloud(local: Path, cloud: Path) -> None:
+    shutil.copytree(local / "hooks", cloud / "hooks")
+    for name in sorted(CARRIED_SKILLS):
+        shutil.copytree(local / "skills" / name, cloud / "skills" / name)
+        if name not in CODEX_ONLY_SKILLS:
+            continue
+        skill = cloud / "skills" / name / "SKILL.md"
+        text = skill.read_text(encoding="utf-8")
+        match = re.search(r"^description:\s*(.*)$", text, flags=re.MULTILINE)
+        if not match:
+            raise ValueError(f"The carried skill has no description: {name}")
+        description = match.group(1).strip()
+        if description.startswith('"') and description.endswith('"'):
+            description = json.dumps(CODEX_ONLY_PREFIX + json.loads(description))
+        else:
+            description = json.dumps(CODEX_ONLY_PREFIX + description)
+        text = text[: match.start(1)] + description + text[match.end(1) :]
+        skill.write_text(text, encoding="utf-8")
+    manifest_path = cloud / ".codex-plugin" / "plugin.json"
+    manifest = json_read(manifest_path)
+    manifest["hooks"] = "./hooks/hooks.json"
+    json_write(manifest_path, manifest)
+
 
 def package_manifest(package: Path, kind: str, personal: dict) -> dict:
     path = package / ".codex-plugin" / "plugin.json"
@@ -255,6 +288,7 @@ def build(*, upstream_dir: Path | None = None, output_dir: Path | None = None, a
                    if kind == "local" else "This package uses an existing remote App. The public template is unbound. Build a private bound package before use. Remote MCP does not capture host transcripts.\n"),
                 encoding="utf-8",
             )
+        carry_local_to_cloud(final / "local", final / "cloud")
         integrations = json.loads(git(repo, "show", lock["commit"] + ":integrations.json"))
         for item in integrations["integrations"]:
             if item["id"] == "codex-cli":

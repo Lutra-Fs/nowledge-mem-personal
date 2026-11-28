@@ -75,6 +75,24 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn("automatic sync after each", skill)
         self.assertIn("does not capture transcripts", skill)
 
+    def test_cloud_package_carries_hooks_and_cli_skills_for_codex(self):
+        self.assertEqual(builder.CODEX_ONLY_SKILLS, validator.CODEX_ONLY_SKILLS)
+        self.assertEqual(builder.CODEX_ONLY_PREFIX, validator.CODEX_ONLY_PREFIX)
+        cloud = self.output / "cloud"
+        self.assertEqual(json.loads((cloud / ".codex-plugin" / "plugin.json").read_text())["hooks"], "./hooks/hooks.json")
+        for path in (self.output / "local" / "hooks").iterdir():
+            if path.is_file():
+                self.assertEqual(path.read_bytes(), (cloud / "hooks" / path.name).read_bytes(), path.name)
+        for name in sorted(builder.CARRIED_SKILLS):
+            skill = (cloud / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            frontmatter = skill.split("---", 2)[1]
+            if name in builder.CODEX_ONLY_SKILLS:
+                self.assertIn(builder.CODEX_ONLY_PREFIX, frontmatter, name)
+                self.assertNotIn(builder.CODEX_ONLY_PREFIX, skill.split("---", 2)[2], name)
+            else:
+                self.assertNotIn(builder.CODEX_ONLY_PREFIX, frontmatter, name)
+        self.assertFalse((cloud / ".mcp.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,6 +5,7 @@
   },
   "description": "Use Nowledge Mem with portable memory workflows and EVOLVES-first knowledge maintenance.",
   "homepage": "https://mem.nowledge.co/docs/integrations/chatgpt-web",
+  "hooks": "./hooks/hooks.json",
   "interface": {
     "capabilities": [
       "Read",

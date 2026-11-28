@@ -11,6 +11,12 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_APP_ID = "asdk_app_REPLACE_WITH_REGISTERED_APP_ID"
 APP_ID_RE = re.compile(r"asdk_app_[a-f0-9]{32}\Z")
+# Mirrors build.py. scripts/build.py checks that both copies agree.
+CODEX_ONLY_PREFIX = "[Codex only; needs the nmem CLI] "
+CODEX_ONLY_SKILLS = {
+    "distill-memory", "explore-graph", "search-memory", "status", "working-memory",
+}
+CARRIED_SKILLS = CODEX_ONLY_SKILLS | {"bridge", "save-thread"}
 
 
 def read_json(path: Path) -> dict:
@@ -118,8 +124,27 @@ def validate(output: Path, *, allow_template: bool = False) -> dict:
             raise ValueError("A setup file still references the upstream plugin name: " + relative)
     cloud = output / "cloud"
     cloud_manifest = read_json(cloud / ".codex-plugin" / "plugin.json")
-    if "hooks" in cloud_manifest or "mcpServers" in cloud_manifest or (cloud / "hooks").exists() or (cloud / ".mcp.json").exists():
-        raise ValueError("The cloud package must use an App without hooks or direct MCP settings.")
+    # The cloud package carries the local hooks and CLI skills so that Codex,
+    # which syncs this plugin as a remote bundle, runs them from one package.
+    # ChatGPT itself never executes hooks and has no CLI; the App stays its only connection.
+    if "mcpServers" in cloud_manifest or (cloud / ".mcp.json").exists():
+        raise ValueError("The cloud package must use an App without direct MCP settings.")
+    if cloud_manifest.get("hooks") != "./hooks/hooks.json" or not (cloud / "hooks" / "hooks.json").is_file():
+        raise ValueError("The cloud package does not carry the local lifecycle hooks.")
+    hook_doc = read_json(contained(cloud, cloud_manifest["hooks"], file=True))
+    if hook_doc != read_json(local / "hooks" / "hooks.json"):
+        raise ValueError("The cloud hooks differ from the local hooks.")
+    for groups in hook_doc["hooks"].values():
+        for group in groups:
+            for hook in group.get("hooks", []):
+                if "PLUGIN_ROOT" not in hook.get("command", ""):
+                    raise ValueError("A cloud hook does not use the package root.")
+    for name in sorted(CARRIED_SKILLS):
+        carried = cloud / "skills" / name
+        if not (carried / "SKILL.md").is_file():
+            raise ValueError("The cloud package does not carry the skill: " + name)
+        if name in CODEX_ONLY_SKILLS and CODEX_ONLY_PREFIX not in (carried / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]:
+            raise ValueError("A CLI skill carried into the cloud package does not name its host: " + name)
     app = read_json(contained(cloud, cloud_manifest["apps"], file=True))
     if set(app) != {"apps"} or set(app["apps"]) != {"nowledge-mem"}:
         raise ValueError("The cloud package must have one Nowledge Mem App reference.")

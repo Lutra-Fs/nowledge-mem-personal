@@ -56,8 +56,8 @@ def original_metadata(archive_path: Path) -> tuple[dict, dict, str]:
         app_reference = manifest.get("apps")
         if not isinstance(app_reference, str) or app_reference.removeprefix("./") != ".app.json":
             raise ValueError("The backup must reference its root .app.json.")
-        if "hooks" in manifest or "mcpServers" in manifest:
-            raise ValueError("The backup must be an App-based cloud wrapper without hooks or direct MCP settings.")
+        if "mcpServers" in manifest or manifest.get("hooks", "./hooks/hooks.json") != "./hooks/hooks.json":
+            raise ValueError("The backup must be an App-based cloud wrapper without direct MCP settings.")
         mapping = read_object(prefix + ".app.json")
         apps = mapping.get("apps")
         if set(mapping) != {"apps"} or not isinstance(apps, dict) or len(apps) != 1:
@@ -113,7 +113,7 @@ def prepare(*, original_zip: Path, output_dir: Path, upstream_dir: Path | None =
                 or package_builder.json_read(cloud / ".app.json") != mapping
                 or provenance["adapter_version"] != personal["version"]
                 or provenance["commit"] != lock["commit"]
-                or "hooks" in manifest or "mcpServers" in manifest):
+                or manifest.get("hooks") != "./hooks/hooks.json" or "mcpServers" in manifest):
             raise ValueError("The private deployment metadata failed its consistency check.")
         deployment = {
             "schema_version": 1,
