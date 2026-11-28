@@ -17,7 +17,30 @@ upstream commit below. When upstream moved further away, record that too.
 An overlay copy follows its source. Re-sync it when the source changed. The only edit a copy
 may carry is the generalization of a personal incident note, which this repository does not track.
 
+## Distribution routes
+
+The two packages exist because their targets take different artifacts, not because the source differs.
+Both come from one lock and one overlay.
+
+| Target | Connection | Delivered by | Verified |
+|---|---|---|---|
+| Codex, local | `.mcp.json` to the local connector, plus lifecycle hooks | The marketplace points at `packages/local`; `codex plugin marketplace upgrade` then `codex plugin add` | 2026-11-28, 0.1.2 |
+| ChatGPT, private plugin | `.app.json` to the registered self-hosted App | **Upload new version** on the private plugin, built by `scripts/prepare_cloud_update.py` from the currently deployed ZIP | 2026-11-28, deployment 1.0.2: the upload kept `.app.json` byte for byte and ChatGPT read the new skills |
+
+`app_configuration_excluded` (ZIP uploads must not include `apps` or `.app.json`) is a public-directory
+submission check. It does not apply to a private plugin's **Upload new version**. Do not route this
+package through public submission, "With MCP", or a GitHub import: those either reject the App reference
+or mark the plugin Desktop only. ChatGPT on the web never loads plugin hooks; that needs no configuration.
+
+The cloud plugin is never auto-synchronized (delta 2). After any deployment, confirm in a new ChatGPT
+chat that the `nowledge-mem` skill's synchronization section says so and that `nmem-maintenance` lists
+the four pass types.
+
 ## Checked
 
 - 2026-11-28, `db54a8a` (codex plugin 0.1.58, openai plugin 0.1.1): no delta retired. Delta 3
   re-synced from the 2026-11-24 refactor of the shared skill; one incident sentence generalized.
+- 2026-11-28, deployment 1.0.2 uploaded and read back in ChatGPT: deltas 2 and 3 confirmed live on the
+  cloud side. Upstream still ships no maintenance skill and no review procedure for the feed; the
+  `nmem feed` subcommands (`inbox`, `reviews`, `resolve --plan-id`, `catchup`, `kg-repair`) are CLI
+  primitives only, so delta 3 stays.
