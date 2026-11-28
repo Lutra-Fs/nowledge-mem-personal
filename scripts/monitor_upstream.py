@@ -57,6 +57,8 @@ def read_lock(base: Path) -> dict:
         raise ValueError("The lock must contain a full upstream commit SHA.")
     if not lock.get("tracked_paths"):
         raise ValueError("The lock must contain tracked_paths.")
+    if set(lock.get("packages", {})) != {"codex", "openai"}:
+        raise ValueError("The lock must name the codex and openai packages.")
     for name in [*lock["tracked_paths"],
                  *(item["path"] for item in lock["packages"].values())]:
         path = PurePosixPath(name)
@@ -154,9 +156,9 @@ def validate_candidate(base: Path, upstream: Path, candidate: dict,
     env = validation_env()
     commands = [
         [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
-        [sys.executable, "scripts/build.py", "--upstream-dir", str(checkout),
-         "--output-dir", "packages"],
-        [sys.executable, "scripts/validate.py", "packages", "--allow-template"],
+        [sys.executable, "scripts/sync_upstream.py", "--upstream-dir", str(checkout),
+         "--output-dir", "plugin"],
+        [sys.executable, "scripts/validate.py", "plugin", "--allow-template"],
         [sys.executable, "scripts/check_public.py"],
     ]
     logs = []
@@ -176,9 +178,9 @@ def validate_candidate(base: Path, upstream: Path, candidate: dict,
 def output_files(workspace: Path) -> dict[str, tuple[bytes, str]]:
     files = {name: ((workspace / name).read_bytes(), "100644")
              for name in ("upstream.lock.json", "personal.json")}
-    packages = workspace / "packages"
+    packages = workspace / "plugin"
     if not packages.is_dir():
-        raise ValueError("Candidate did not build the public packages directory.")
+        raise ValueError("Candidate did not build the public plugin directory.")
     for path in sorted(packages.rglob("*")):
         if path.is_symlink():
             raise ValueError("Generated public packages must not contain symlinks.")
@@ -256,7 +258,7 @@ def report_incompatibility(api: GitHub, report: dict) -> str:
 
 
 def is_output_path(path: str) -> bool:
-    return path in {"upstream.lock.json", "personal.json"} or path.startswith("packages/")
+    return path in {"upstream.lock.json", "personal.json"} or path.startswith("plugin/")
 
 
 def publish_candidate(api: GitHub, base: Path, report: dict, workspace: Path) -> str:
@@ -323,11 +325,11 @@ def publish_candidate(api: GitHub, base: Path, report: dict, workspace: Path) ->
         else:
             api.request("POST", "/git/refs", {"ref": f"refs/heads/{BRANCH}", "sha": commit["sha"]})
     changed = "\n".join(f"- `{name}`" for name in report["changed_files"])
-    body = (f"{PR_MARKER}\n\nUpdate the locked upstream revision, increase the personal patch version, and rebuild the "
-            "public local package and unbound cloud template. Personal adapters remain in the source.\n\n"
+    body = (f"{PR_MARKER}\n\nUpdate the locked upstream revision, increase the patch version, and rebuild the "
+            "public plugin template. Personal changes stay in the overlay and PERSONAL-DELTAS.md.\n\n"
             f"[Compare upstream]({report['compare_url']})\n\n"
             f"Changed tracked files:\n{changed}\n\n"
-            "Validation: stdlib tests, candidate build, and template package validation passed "
+            "Validation: stdlib tests, candidate build, and template validation passed "
             "before this PR was created or updated.\n\n"
             "Walk PERSONAL-DELTAS.md before merging: retire or shrink any personal change "
             "that this upstream revision solves natively, and re-sync overlays from their source.\n\n"

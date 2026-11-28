@@ -1,0 +1,13 @@
+{
+  "adapter_version": "1.1.1",
+  "codex_plugin": {
+    "path": "nowledge-mem-codex-plugin",
+    "version": "0.1.58"
+  },
+  "commit": "db54a8a56ce835c9c77e95a7fca4ee9ad3f601f1",
+  "openai_plugin": {
+    "path": "nowledge-mem-openai-plugin",
+    "version": "0.1.1"
+  },
+  "repository": "https://github.com/nowledge-co/community.git"
+}

@@ -27,22 +27,18 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Check public source
         run: python3 scripts/check_public.py
-      - name: Build the locked public templates
-        run: python3 scripts/build.py --output-dir dist
-      - name: Validate public templates
-        run: python3 scripts/validate.py dist --allow-template
-      - name: Validate the committed packages
-        run: python3 scripts/validate.py packages --allow-template
-      - name: Check that committed outputs match the source
-        run: diff -qr packages dist
-      - name: Upload public templates
+      - name: Validate the committed plugin
+        run: python3 scripts/validate.py plugin --allow-template
+      - name: Rebuild from the lock and compare
+        run: |
+          python3 scripts/sync_upstream.py --output-dir dist
+          diff -qr plugin dist
+      - name: Upload the public plugin template
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: public-plugin-templates
-          path: |
-            dist/local/
-            dist/cloud/
+          name: public-plugin-template
+          path: plugin/
           if-no-files-found: error
-          # These two validated public directories contain required dotfiles.
+          # The validated public directory contains required dotfiles.
           include-hidden-files: true
           retention-days: 14

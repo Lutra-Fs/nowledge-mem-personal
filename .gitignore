@@ -1,6 +1,7 @@
 /.cache/
 /upstream/
 /dist/
+/dist
 /.private/
 *.zip
 __pycache__/

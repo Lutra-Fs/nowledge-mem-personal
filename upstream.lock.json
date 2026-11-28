@@ -3,11 +3,11 @@
   "ref": "main",
   "commit": "db54a8a56ce835c9c77e95a7fca4ee9ad3f601f1",
   "packages": {
-    "local": {
+    "codex": {
       "path": "nowledge-mem-codex-plugin",
       "version": "0.1.58"
     },
-    "cloud": {
+    "openai": {
       "path": "nowledge-mem-openai-plugin",
       "version": "0.1.1"
     }

@@ -82,7 +82,7 @@ class MonitorTests(unittest.TestCase):
         monitor.git(self.upstream, "init", "-b", "main", "--quiet")
         monitor.git(self.upstream, "config", "user.email", "test@example.invalid")
         monitor.git(self.upstream, "config", "user.name", "Test")
-        for package in ("local", "cloud"):
+        for package in ("codex", "openai"):
             path = self.upstream / package / ".codex-plugin" / "plugin.json"
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps({"version": "0.1.0"}))
@@ -91,8 +91,8 @@ class MonitorTests(unittest.TestCase):
             "repository": "https://github.com/example/upstream.git", "ref": "main",
             "commit": monitor.git(self.upstream, "rev-parse", "HEAD"),
             "packages": {kind: {"path": kind, "version": "0.1.0"}
-                         for kind in ("local", "cloud")},
-            "tracked_paths": ["local", "cloud"],
+                         for kind in ("codex", "openai")},
+            "tracked_paths": ["codex", "openai"],
         }
 
     def tearDown(self):
@@ -111,16 +111,16 @@ class MonitorTests(unittest.TestCase):
         self.assertIsNone(candidate)
 
     def test_tracked_change_updates_exact_commit_and_version(self):
-        (self.upstream / "local/.codex-plugin/plugin.json").write_text('{"version":"0.2.0"}')
+        (self.upstream / "codex/.codex-plugin/plugin.json").write_text('{"version":"0.2.0"}')
         self.commit(self.upstream)
         report, candidate = monitor.inspect_upstream(self.upstream, self.lock)
         self.assertEqual(candidate["commit"], monitor.git(self.upstream, "rev-parse", "HEAD"))
-        self.assertEqual(candidate["packages"]["local"]["version"], "0.2.0")
-        self.assertEqual(report["changed_files"], ["local/.codex-plugin/plugin.json"])
-        self.assertEqual(self.lock["packages"]["local"]["version"], "0.1.0")
+        self.assertEqual(candidate["packages"]["codex"]["version"], "0.2.0")
+        self.assertEqual(report["changed_files"], ["codex/.codex-plugin/plugin.json"])
+        self.assertEqual(self.lock["packages"]["codex"]["version"], "0.1.0")
 
     def test_removed_manifest_is_an_incompatible_candidate(self):
-        (self.upstream / "local/.codex-plugin/plugin.json").unlink()
+        (self.upstream / "codex/.codex-plugin/plugin.json").unlink()
         self.commit(self.upstream)
         report, candidate = monitor.inspect_upstream(self.upstream, self.lock)
         self.assertIn("inspection_error", report)
@@ -136,21 +136,21 @@ class MonitorTests(unittest.TestCase):
         (base / "tests/test_smoke.py").write_text(
             "import unittest\nclass Smoke(unittest.TestCase):\n"
             "    def test_ready(self):\n        self.assertTrue(True)\n")
-        (base / "scripts/build.py").write_text(
+        (base / "scripts/sync_upstream.py").write_text(
             "import os\nfrom pathlib import Path\n"
             "assert 'GITHUB_TOKEN' not in os.environ\n"
             "assert 'GITHUB_ENV' not in os.environ\n"
-            "Path('packages').mkdir(exist_ok=True)\n"
-            "Path('packages/generated.txt').write_text('fresh candidate')\n")
+            "Path('plugin').mkdir(exist_ok=True)\n"
+            "Path('plugin/generated.txt').write_text('fresh candidate')\n")
         (base / "scripts/validate.py").write_text(
-            "from pathlib import Path\nassert Path('packages/generated.txt').read_text() == 'fresh candidate'\n")
+            "from pathlib import Path\nassert Path('plugin/generated.txt').read_text() == 'fresh candidate'\n")
         (base / "scripts/check_public.py").write_text("print('Public fixture passed')\n")
         with patch.dict(os.environ, {"GITHUB_TOKEN": "unit-test-token", "GITHUB_ENV": "fixture"}):
             workspace, logs = monitor.validate_candidate(base, self.upstream, self.lock, self.root)
-        self.assertEqual(monitor.output_files(workspace)["packages/generated.txt"][0], b"fresh candidate")
+        self.assertEqual(monitor.output_files(workspace)["plugin/generated.txt"][0], b"fresh candidate")
         self.assertEqual(json.loads((workspace / "personal.json").read_text())["version"], "0.1.1")
         self.assertIn("Public fixture passed", logs)
-        self.assertFalse((base / "packages").exists())
+        self.assertFalse((base / "plugin").exists())
 
     def test_one_incompatibility_issue_on_rerun(self):
         report, _ = monitor.inspect_upstream(self.upstream, self.lock)
@@ -166,8 +166,8 @@ class MonitorTests(unittest.TestCase):
         report, _ = monitor.inspect_upstream(self.upstream, self.lock)
         (self.upstream / "upstream.lock.json").write_text(json.dumps(self.lock))
         (self.upstream / "personal.json").write_text('{"version":"0.1.1"}')
-        (self.upstream / "packages").mkdir()
-        (self.upstream / "packages/template.txt").write_text("public template")
+        (self.upstream / "plugin").mkdir()
+        (self.upstream / "plugin/template.txt").write_text("public template")
         api = FakeGitHub(self.lock["commit"])
         first = monitor.publish_candidate(api, self.upstream, report, self.upstream)
         second = monitor.publish_candidate(api, self.upstream, report, self.upstream)
@@ -177,7 +177,7 @@ class MonitorTests(unittest.TestCase):
                              for method, path, _ in api.calls), 1)
         tree = next(data for method, path, data in api.calls if path == "/git/trees")
         self.assertEqual({item["path"] for item in tree["tree"]},
-                         {"upstream.lock.json", "personal.json", "packages/template.txt"})
+                         {"upstream.lock.json", "personal.json", "plugin/template.txt"})
 
     def test_closed_candidate_is_not_published_again(self):
         report, _ = monitor.inspect_upstream(self.upstream, self.lock)

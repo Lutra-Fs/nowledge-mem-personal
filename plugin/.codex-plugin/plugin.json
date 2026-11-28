@@ -1,7 +1,7 @@
 {
   "apps": "./.app.json",
   "author": {
-    "name": "Community extension"
+    "name": "Bill ZHANG"
   },
   "description": "Use Nowledge Mem with portable memory workflows and EVOLVES-first knowledge maintenance.",
   "homepage": "https://mem.nowledge.co/docs/integrations/chatgpt-web",
@@ -17,22 +17,13 @@
       "Read my current working context from Mem.",
       "Save the durable takeaway from this conversation."
     ],
-    "developerName": "Community extension",
-    "displayName": "Nowledge Mem Personal Remote",
+    "developerName": "Bill ZHANG",
+    "displayName": "Nowledge Mem Personal",
     "longDescription": "Use an existing remote Nowledge Mem App connection. This package does not capture transcripts.",
     "shortDescription": "Memory workflows and knowledge maintenance",
     "websiteURL": "https://mem.nowledge.co"
   },
-  "keywords": [
-    "memory",
-    "knowledge",
-    "mcp",
-    "chatgpt",
-    "codex"
-  ],
-  "license": "MIT",
-  "name": "nowledge-mem-personal-cloud",
-  "repository": "https://github.com/nowledge-co/community/tree/main/nowledge-mem-openai-plugin",
+  "name": "dev-6ab0e8b725188191a73e422c9168d70f",
   "skills": "./skills/",
-  "version": "0.1.2"
+  "version": "1.1.1"
 }
